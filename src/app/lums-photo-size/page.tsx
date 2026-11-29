@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "LUMS photo size - 200 KB limit (typical) | PakCompress",
@@ -15,6 +16,16 @@ export default function Page() {
       <div className="mt-6"><Compressor defaultTarget={200} /></div>
       <h2 className="mt-8 text-xl font-bold">Photo size for LUMS</h2>
       <p className="mt-2 text-slate-700">Use 413 by 531 px for a passport size photo when the form asks for that size. Compress the photo to 200 KB with the tool above, then download it and check the size on your phone before you upload it.</p>
+      <RelatedLinks title="Related guides and tools" links={[
+        { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },
+        { label: "How to compress an image to 500 KB", href: "/guides/compress-image-to-500kb" },
+        { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+        { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" },
+        { label: "Compress image to 500 KB", href: "/compress-image-to-500kb" },
+        { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+        { label: "IBA photo size", href: "/iba-photo-size" },
+        { label: "NUST photo size", href: "/nust-photo-size" }
+      ]} />
     </div>
   );
 }

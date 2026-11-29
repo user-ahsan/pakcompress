@@ -34,6 +34,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <p className="font-bold">Try the tool</p>
         <p className="text-sm">Use the compressor on the <Link href="/" className="font-semibold text-pak">home page</Link> to hit the exact KB target in this guide.</p>
       </div>
+      {g.tools && g.tools.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold">Resize and compress with these tools</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
+            {g.tools.map((t) => (
+              <li key={t.href}>
+                <Link href={t.href} className="font-semibold text-pak">{t.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {g.related && g.related.length > 0 && (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold">Related guides</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
+            {g.related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="font-semibold text-pak">{r.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="mt-6 text-xs text-slate-500">Limits in this guide are typical limits, not official rules. Always check the official advertisement, because requirements change.</p>
     </article>
   );

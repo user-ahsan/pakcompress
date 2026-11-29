@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "FPSC photo size - 50 KB limit (typical) | PakCompress",
@@ -81,6 +82,16 @@ export default function Page() {
         <details className="rounded-xl border p-4"><summary className="font-semibold">What format should the FPSC photo be?</summary><p className="mt-2 text-sm text-slate-600">Usually JPG. This tool saves JPG, which is what FPSC forms normally accept.</p></details>
         <details className="rounded-xl border p-4"><summary className="font-semibold">Is my photo uploaded to a server?</summary><p className="mt-2 text-sm text-slate-600">No. All work runs in your browser. Your file never leaves your device.</p></details>
       </div>
+      <RelatedLinks title="Related guides and tools" links={[
+        { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+        { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+        { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+        { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+        { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+        { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+        { label: "PPSC photo size", href: "/ppsc-photo-size" },
+        { label: "NTS photo size", href: "/nts-photo-size" }
+      ]} />
     </div>
   );
 }

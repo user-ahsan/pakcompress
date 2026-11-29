@@ -1,9 +1,16 @@
+export interface GuideLink {
+  label: string;
+  href: string;
+}
+
 export interface Guide {
   slug: string;
   title: string;
   description: string;
   updated: string;
   body: string[];
+  tools: GuideLink[];
+  related: GuideLink[];
 }
 
 export const GUIDES: Guide[] = [
@@ -18,8 +25,19 @@ export const GUIDES: Guide[] = [
       "Open the tool on this site and drop your photo in the box. Pick 20 KB as the target. The tool first tries to keep the full size and lower the quality. If 20 KB is still out of reach, it steps the pixel size down in small stages. It keeps the highest quality that fits under 20 KB. You see the before size, the after size, and the pixel size on the same screen.",
       "Check the result before you upload it to the form. Open the downloaded file and look at the face. The eyes, nose, and mouth should still be clear. If the face looks blocky, start with a smaller source photo. Crop the photo tight around the head and shoulders first, then compress again. A tight crop wastes fewer KB on wall and sky.",
       "For NADRA, use a JPG file. Keep the size at 413 by 531 px when the form asks for passport size. If the form asks for a smaller size, use the size shown on that form page. Do not trust a size you saw on another site. Always check the official advertisement and the upload page itself, because requirements change from one form to the next.",
-      "If the tool says it cannot reach 20 KB, do not force it. That happens with a very large photo or a photo with a lot of detail. Crop it tighter, take a new photo with less background, and try again. Do not upload a file over the limit and hope the form will accept it. Most portals in Pakistan reject the file at once and you lose the time you spent on the rest of the form."
-    ]
+      "If the tool says it cannot reach 20 KB, do not force it. That happens with a very large photo or a photo with a lot of detail. Crop it tighter, take a new photo with less background, and try again. Do not upload a file over the limit and hope the form will accept it. Most portals in Pakistan reject the file at once and you lose the time you spent on the rest of the form.",
+    ],
+    tools: [
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "NADRA photo size: how to make a photo under 20 KB", href: "/guides/nadra-photo-size-20kb" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+    ],
   },
   {
     slug: "compress-photo-to-50kb-for-fpsc",
@@ -32,8 +50,18 @@ export const GUIDES: Guide[] = [
       "Drop the photo in the tool and pick 50 KB. The tool will aim at 50 KB and show the real result. If your source photo is 3 MB, the tool will lower the quality and, if needed, lower the pixel size. You do not need to pick a quality number by hand. The tool does the search for you and keeps the best quality that fits.",
       "Download the file and check three things. First, check the size in KB. It must be under 50 KB. Second, check the pixel size. It must match what the form asks for. Third, open the photo and look at the face. If the face is clear, you can upload it. If the face is blurry, crop the photo tighter and try again.",
       "Your signature needs the same care. Sign on white paper with a black pen. Take a clear photo of the signature or scan it. Crop it tight so there is no extra white space. Compress it to 20 KB with the same tool. A signature with a lot of white space wastes KB and looks faint after compression.",
-      "Keep a copy of the final photo and signature in a folder on your phone. Name the files clearly, such as fpsc-photo-50kb.jpg and fpsc-sign-20kb.jpg. You will need the same files for the next FPSC post, and a clear folder saves time when the last date is close."
-    ]
+      "Keep a copy of the final photo and signature in a folder on your phone. Name the files clearly, such as fpsc-photo-50kb.jpg and fpsc-sign-20kb.jpg. You will need the same files for the next FPSC post, and a clear folder saves time when the last date is close.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to compress a photo to 50 KB for PPSC", href: "/guides/compress-photo-to-50kb-for-ppsc" },
+    ],
   },
   {
     slug: "compress-photo-to-50kb-for-ppsc",
@@ -46,8 +74,18 @@ export const GUIDES: Guide[] = [
       "Use the tool on this site. Drop your photo, pick 50 KB, and press compress. The tool checks the real file size after each try. It keeps the highest quality that fits under 50 KB. You will see the old size and the new size side by side. That check matters, because a tool that only guesses the quality can give you a file that is still over the limit.",
       "After you download the file, check it on your phone. Open the file info and confirm the size is under 50 KB. Open the image and confirm the face is clear. If the image looks blocky, crop it tighter around the face and compress it again. A tight crop gives the tool more room to keep quality where it counts.",
       "Do the same steps for your signature. Sign with a black pen on plain white paper. Crop the signature tight. Compress it to 20 KB. A signature that is too light will look faint after compression, so use a pen with dark ink and press firmly.",
-      "Save the final files with clear names. Keep them in one folder for PPSC forms. When the next PPSC post opens, you will not need to redo the photo work. You can check the new advertisement, confirm the limit is still 50 KB, and upload the same file."
-    ]
+      "Save the final files with clear names. Keep them in one folder for PPSC forms. When the next PPSC post opens, you will not need to redo the photo work. You can check the new advertisement, confirm the limit is still 50 KB, and upload the same file.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+    ],
   },
   {
     slug: "compress-image-to-100kb-for-job-portal",
@@ -60,8 +98,19 @@ export const GUIDES: Guide[] = [
       "Drop the photo in the tool and pick 100 KB. The tool will try full size first, then step down if needed. It will show the old size, the new size, and the pixel size. Download the file and check the size on your phone. It must be under 100 KB. Open the photo and check the face. If the face is clear, the file is ready.",
       "If the photo is still over 100 KB, check the source file. A very large photo from a new phone can be 8 MB or more. Crop it tighter, or resize it to a smaller pixel size first. A photo that is 1200 px wide is often enough for a job portal. You do not need a 4000 px photo for a small profile box on a website.",
       "Use JPG for a job portal photo. JPG is smaller than PNG for photos of people. PNG is better for a logo or a drawing with sharp lines. For a face, JPG gives a smaller file at the same visual quality. The tool will use JPG by default for this reason.",
-      "Keep the final file in a folder with your CV. Name it clearly, such as job-photo-100kb.jpg. When you apply for the next job, you can use the same file. Check the portal limit each time, because one portal may ask for 100 KB and another may ask for 200 KB."
-    ]
+      "Keep the final file in a folder with your CV. Name it clearly, such as job-photo-100kb.jpg. When you apply for the next job, you can use the same file. Check the portal limit each time, because one portal may ask for 100 KB and another may ask for 200 KB.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" },
+    ],
+    related: [
+      { label: "HEC photo size for attestation and scholarships in Pakistan", href: "/guides/hec-photo-size-attestation" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+      { label: "How to resize a photo to 300 by 300 pixels", href: "/guides/resize-photo-to-300x300-pixels" },
+    ],
   },
   {
     slug: "compress-pdf-to-100kb",
@@ -74,8 +123,18 @@ export const GUIDES: Guide[] = [
       "Use the PDF tool on this site. Drop the PDF and pick 100 KB. The tool strips metadata and cleans unused data. It will show the old size and the new size. If the new size is under 100 KB, download it and check it. Open each page and confirm the text is still clear.",
       "If the tool says the PDF cannot reach 100 KB, that is honest. A text-only PDF is already small. It cannot shrink much more without removing pages. In that case, check the form again. Some forms ask for 100 KB for a photo, but allow 500 KB or 1 MB for a PDF. Do not assume the photo limit is the same as the PDF limit.",
       "For a CV in PDF, keep the file simple. Use a plain font and no large images. A CV with a photo can be large. If the form has a separate photo upload, remove the photo from the CV PDF and upload it on its own. That one change can cut the PDF size by half.",
-      "Save the final PDF with a clear name, such as cv-100kb.pdf. Keep a copy of the original PDF as well. If the compressed PDF loses quality, you can go back to the original and try a different target, such as 200 KB, if the form allows it."
-    ]
+      "Save the final PDF with a clear name, such as cv-100kb.pdf. Keep a copy of the original PDF as well. If the compressed PDF loses quality, you can go back to the original and try a different target, such as 200 KB, if the form allows it.",
+    ],
+    tools: [
+      { label: "Compress PDF to 100 KB", href: "/compress-pdf-to-100kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+      { label: "Compress PDF to 50 KB", href: "/compress-pdf-to-50kb" },
+    ],
+    related: [
+      { label: "How to compress a PDF to 200 KB", href: "/guides/compress-pdf-to-200kb" },
+      { label: "How to compress a PDF to 500 KB", href: "/guides/compress-pdf-to-500kb" },
+      { label: "How to compress a PDF to 50 KB", href: "/guides/compress-pdf-to-50kb" },
+    ],
   },
   {
     slug: "compress-pdf-to-200kb",
@@ -88,8 +147,18 @@ export const GUIDES: Guide[] = [
       "Drop the PDF in the tool and pick 200 KB. The tool will clean the file and show the new size. Download the file and open it. Read the text on each page. Check that stamps, signatures, and numbers are still clear. A PDF that is small but unreadable will cause a problem later.",
       "If the PDF is still over 200 KB, try to reduce the images inside it. Open the source images and compress them first, then make a new PDF from the compressed images. A photo inside a PDF that is 2 MB will keep the PDF large, even after the PDF tool cleans the file.",
       "Do not use a random PDF site that uploads your file to a server. Your PDF may hold a CNIC number, a bank detail, or a home address. Use a tool that works in your browser, so the file never leaves your device. This site works that way. Your file stays on your phone or laptop.",
-      "Keep the final PDF in a folder with your other form files. Name it clearly, such as degree-200kb.pdf. When you apply to the next university, you can check the limit and use the same file if it still fits."
-    ]
+      "Keep the final PDF in a folder with your other form files. Name it clearly, such as degree-200kb.pdf. When you apply to the next university, you can check the limit and use the same file if it still fits.",
+    ],
+    tools: [
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+      { label: "Compress PDF to 100 KB", href: "/compress-pdf-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+    ],
+    related: [
+      { label: "How to compress a PDF to 100 KB", href: "/guides/compress-pdf-to-100kb" },
+      { label: "How to compress a PDF to 500 KB", href: "/guides/compress-pdf-to-500kb" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+    ],
   },
   {
     slug: "passport-photo-35x45-pakistan",
@@ -102,8 +171,19 @@ export const GUIDES: Guide[] = [
       "Use the passport photo tool on this site. Drop your photo and the tool will crop it to 413 by 531 px. It will fill the background with white. Download the single photo first and check it. The face should be clear and centred. The background should be white, not grey.",
       "If you need a print copy, use the print sheet option. It puts 8 photos on one A4 sheet. Take that sheet to a print shop and ask for a print on photo paper. Cut the photos with a cutter. Do not print the sheet on plain paper if you need it for a form that asks for a photo print.",
       "Check the KB size as well. A passport photo for an online form often needs to be under 50 KB or under 100 KB. Use the compressor on this site to hit that target after you make the passport size photo. Do the size step first, then the KB step. That order gives a cleaner result.",
-      "Keep a copy of the passport photo on your phone. You will need it for a passport, a CNIC, a university form, and a job form. A clear folder with one good photo saves time each time a new form opens."
-    ]
+      "Keep a copy of the passport photo on your phone. You will need it for a passport, a CNIC, a university form, and a job form. A clear folder with one good photo saves time each time a new form opens.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+      { label: "How to compress an image to 20 KB for a CNIC upload in Pakistan", href: "/guides/compress-image-to-20kb-for-cnic" },
+      { label: "How to resize and compress a photo on your phone", href: "/guides/resize-image-on-mobile-phone" },
+    ],
   },
   {
     slug: "nts-photo-size",
@@ -116,8 +196,18 @@ export const GUIDES: Guide[] = [
       "Use the tool on this site. Pick the NTS preset if you see it on the portal page, or pick 50 KB by hand. The tool will aim at the target and show the real size. Download the file and check the px size and the KB size. Both must match the form.",
       "Open the downloaded photo and look at it at full size on your phone. The face should still be clear. If the photo looks blocky, start with a better source photo. A photo taken in low light will look worse at a small size. Take a new photo in daylight and try again.",
       "Your signature for NTS needs the same care. Sign on white paper, crop it tight, and compress it to 20 KB. A faint signature will look worse after compression. Use a black pen and press firmly.",
-      "Save the final files with clear names, such as nts-photo-50kb.jpg. Keep them in one folder for NTS tests. When the next NTS test opens, check the new form, confirm the limit, and use the same files if they still fit."
-    ]
+      "Save the final files with clear names, such as nts-photo-50kb.jpg. Keep them in one folder for NTS tests. When the next NTS test opens, check the new form, confirm the limit, and use the same files if they still fit.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "How to resize a photo to 200 by 250 pixels", href: "/guides/resize-photo-to-200x250-pixels" },
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+    ],
   },
   {
     slug: "nadra-photo-size-20kb",
@@ -130,8 +220,18 @@ export const GUIDES: Guide[] = [
       "Drop the photo in the tool and pick 20 KB. The tool will try full size first, then step the pixel size down. It will keep the highest quality that fits under 20 KB. You will see the old size and the new size. Download the file and check the face. The eyes and mouth should still be clear.",
       "If the tool cannot reach 20 KB, crop tighter and try again. A photo with a busy background is hard to shrink. A photo with a plain white background is easier. If you still cannot reach 20 KB, check the form again. Some NADRA pages allow a larger size, and the 20 KB limit may apply to a different upload on the same site.",
       "Use JPG for a NADRA photo. JPG is smaller than PNG for a photo of a person. The tool uses JPG by default. Do not upload a PNG photo for a small KB target, because a PNG photo of a face is often larger than the same photo in JPG.",
-      "Always check the official NADRA page for the upload you are doing. Requirements change, and a limit that was right for one service can be wrong for another. Do not trust a size from a random site. Check the page itself before you upload."
-    ]
+      "Always check the official NADRA page for the upload you are doing. Requirements change, and a limit that was right for one service can be wrong for another. Do not trust a size from a random site. Check the page itself before you upload.",
+    ],
+    tools: [
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to compress an image to 20 KB for a CNIC upload in Pakistan", href: "/guides/compress-image-to-20kb-for-cnic" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+    ],
   },
   {
     slug: "hec-photo-size-attestation",
@@ -144,8 +244,18 @@ export const GUIDES: Guide[] = [
       "Drop the photo in the tool and pick 100 KB. The tool will aim at 100 KB and show the real result. Download the file and check the size and the pixel size. Both must match what the portal asks for. Open the photo and check the face.",
       "Your documents for HEC attestation also need care. Scan them at a clear resolution, but do not scan at a very high resolution if the portal sets a KB limit for PDFs. A scan at 200 DPI is often enough for a clear read. A scan at 600 DPI will be large and may be rejected.",
       "If the portal asks for a PDF under 500 KB, use the PDF tool on this site. Drop the PDF, pick the target, and check the result. Open each page and confirm the text, stamps, and signatures are still clear. A PDF that is small but unreadable will cause a delay in attestation.",
-      "Keep your HEC files in one folder. Name them clearly, such as hec-photo-100kb.jpg and degree-500kb.pdf. When you apply for the next HEC service, you can check the limit and use the same files if they still fit."
-    ]
+      "Keep your HEC files in one folder. Name them clearly, such as hec-photo-100kb.jpg and degree-500kb.pdf. When you apply for the next HEC service, you can check the limit and use the same files if they still fit.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+    ],
+    related: [
+      { label: "How to compress an image to 100 KB for a job portal in Pakistan", href: "/guides/compress-image-to-100kb-for-job-portal" },
+      { label: "How to compress a PDF to 500 KB", href: "/guides/compress-pdf-to-500kb" },
+      { label: "UHS photo size: how to resize a photo for UHS admission forms", href: "/guides/uhs-photo-size-guide" },
+    ],
   },
   {
     slug: "compress-signature-to-20kb",
@@ -158,8 +268,19 @@ export const GUIDES: Guide[] = [
       "Take a photo of the signature in daylight, or scan it if you can. Crop the photo tight around the signature. Leave only a small margin of white paper around the ink. A tight crop removes white space that wastes KB. It also makes the signature look larger and clearer.",
       "Drop the signature image in the tool and pick 20 KB. The tool will aim at 20 KB and show the real size. Download the file and check it. The signature should be dark and clear. If it looks faint, start with a darker signature and try again. Do not try to fix a faint signature by raising the quality alone, because the file will go over 20 KB.",
       "Use JPG for a signature. JPG is smaller than PNG for this use. The tool will use JPG by default. Save the file with a clear name, such as sign-20kb.jpg. Keep it in the same folder as your photo, so you can find both files when a form opens.",
-      "Check the form for the signature size before you upload it. Some forms ask for 20 KB, some ask for 50 KB. Use the size printed on the advertisement for the post you want. Do not use a size from an old post."
-    ]
+      "Check the form for the signature size before you upload it. Some forms ask for 20 KB, some ask for 50 KB. Use the size printed on the advertisement for the post you want. Do not use a size from an old post.",
+    ],
+    tools: [
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+      { label: "How to compress a photo to 50 KB for PPSC", href: "/guides/compress-photo-to-50kb-for-ppsc" },
+      { label: "NTS photo size: how to resize a photo for NTS forms", href: "/guides/nts-photo-size" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+    ],
   },
   {
     slug: "compress-image-to-200kb-for-university",
@@ -172,9 +293,506 @@ export const GUIDES: Guide[] = [
       "Drop the photo in the tool and pick 200 KB. The tool will aim at 200 KB and show the real size. Download the file and check the size and the pixel size. Open the photo and check the face. If the face is clear, the file is ready for the form.",
       "If the university asks for a PDF of your documents as well, check the PDF limit on the same form page. Some universities allow 500 KB for a PDF, some allow 1 MB. Do not assume the photo limit is the same as the PDF limit. Use the PDF tool on this site for the documents.",
       "Keep a copy of the final photo in a folder for university admissions. Name it clearly, such as uni-photo-200kb.jpg. When you apply to the next university, check the new form, confirm the limit, and use the same file if it still fits.",
-      "Always check the official admission page for the university you want. Requirements change from one year to the next. A limit that was right last year can be wrong this year. The official page is the only source you should trust for the final limit."
-    ]
-  }
+      "Always check the official admission page for the university you want. Requirements change from one year to the next. A limit that was right last year can be wrong this year. The official page is the only source you should trust for the final limit.",
+    ],
+    tools: [
+      { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" },
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+    ],
+    related: [
+      { label: "UHS photo size: how to resize a photo for UHS admission forms", href: "/guides/uhs-photo-size-guide" },
+      { label: "NUST photo size: how to resize a photo for NUST admission forms", href: "/guides/nust-photo-size-guide" },
+      { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },
+      { label: "How to compress an image to 100 KB for a job portal in Pakistan", href: "/guides/compress-image-to-100kb-for-job-portal" },
+    ],
+  },
+  {
+    slug: "resize-photo-to-413x531-pixels",
+    title: "How to resize a photo to 413 by 531 pixels for a passport size photo",
+    description: "Resize a photo to 413 by 531 pixels for a passport size photo, with the right tall crop, a plain background, and a quick check before you submit it.",
+    updated: "2026-11-29",
+    body: [
+      "A photo at 413 by 531 pixels is a tall passport size image, and it is wider than a phone screenshot but much narrower than a normal wide photo. The width is 413 pixels and the height is 531 pixels, so the height is about 29 percent larger than the width. That tall shape leaves room for your head and shoulders with a small margin above your hair and a clear view of your chin and neck. Many online passport forms, visa forms, and identity forms ask for this exact size, but limits change, so read your form first and use a different size if it gives one.",
+      "The size comes from a 35 by 45 millimetre passport photo printed at 300 dots per inch. At that print density, 35 millimetres works out to about 413 pixels across, and 45 millimetres works out to about 531 pixels down. You do not need to do that maths on paper, but it helps to know why the numbers are not round. The ratio is about 0.78 to 1, which means the crop must stay tall. If you squeeze a wide photo into this frame, your face will look stretched, and if you stretch it the other way, your face will look squashed.",
+      "Start with a clear photo taken in daylight near a window, with a plain white or off white wall behind you. Stand about one metre from the wall so your shadow does not fall on it, and ask someone else to take the photo, or use a tripod and a timer. Look straight at the camera with a neutral face, both eyes open, and your mouth closed. Keep your hair away from your forehead and your ears visible if you can. Take the photo from chest height, not from above or below, and leave space above your head so the cropper has room to work.",
+      "Open the PakCompress home page tool at pakcompress.vercel.app and upload the photo you just took. Use the cropper to set a tall frame, then type 413 for the width and 531 for the height. Lock the ratio before you drag the frame, so the height stays in step with the width. Move the frame until your eyes sit about one third of the way down from the top, with your head centred and your shoulders near the bottom edge. Check the preview at full size, zoom in on your eyes and the edge of your hair, and only then save the result.",
+      "Save the resized photo as a JPEG, because most passport forms accept JPEG and it keeps the file small without losing the detail in your face. Aim for a file under 200 kilobytes if your form gives no limit, and under the exact limit it states if it does. If the file is too large, lower the quality one step at a time, from 90 to 80, then to 70, and check the preview after each change. Do not drop below 60, because the skin and hair start to look blocky. After saving, open the file details and confirm it reads 413 by 531 pixels before you upload it to the form.",
+      "The most common reason a passport photo is sent back is a wrong crop, not a wrong camera. A head that fills the whole frame, a tilted chin, a dark shadow, or a busy background can all cause a rejection, even when the pixel size is right. Check that your face is straight, both shoulders are in the frame, and the background is plain. Keep a copy of the final 413 by 531 file in a folder you can find again, and do not crop it a second time for another form, because a second crop will cut pixels you need. If the form asks for a different size, start again from the original photo.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to make a passport size photo 35 by 45 mm in Pakistan", href: "/guides/passport-photo-35x45-pakistan" },
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+      { label: "How to resize a photo to 300 by 300 pixels", href: "/guides/resize-photo-to-300x300-pixels" },
+      { label: "How to resize and compress a photo on your phone", href: "/guides/resize-image-on-mobile-phone" },
+    ],
+  },
+  {
+    slug: "resize-photo-to-200x200-pixels",
+    title: "How to resize a photo to 200 by 200 pixels",
+    description: "Resize a photo to 200 by 200 pixels for a small square profile picture or form photo, with a centred crop that keeps your face clear at a small size.",
+    updated: "2026-11-29",
+    body: [
+      "A 200 by 200 pixel photo is a small square, with the same number of pixels across as down. It is often used for a profile picture, a student portal, a forum avatar, or a small box on an online form. At this size, fine detail disappears fast, so the photo has to be simple, bright, and centred. A face that is small in the original photo will turn into a blur here, and text or a busy background will be unreadable. Before you start, check your form or profile page, because some ask for 200 by 200 and others ask for a larger square.",
+      "The square ratio is 1 to 1, which means any rectangular photo has to lose part of its width or its height. A wide photo will lose its left and right sides, and a tall photo will lose its top and bottom, unless you shrink the whole image and add plain space around it. For a face photo, the best choice is usually a tight crop on the head and shoulders, with the face in the middle. Leave a small gap above the hair and below the chin, about 10 to 15 pixels in the final image, so the face does not touch the edge.",
+      "Pick an original photo that is at least 400 by 400 pixels, because shrinking a larger image down to 200 by 200 keeps it sharp, while enlarging a small image makes it soft. Choose a photo with good light on your face, a plain background, and no sunglasses or hats that hide your features. If the photo was taken indoors, check that one side of your face is not much darker than the other. A front facing photo works best, since a side view loses half the face when you crop it into a square.",
+      "Go to the home page tool on PakCompress at pakcompress.vercel.app and upload your photo. Open the cropper, pick the square option, and set the width to 200 and the height to 200. Drag the square frame over your face, and use the zoom control to make your head fill about two thirds of the frame. Move the frame slowly, because a shift of a few pixels matters more at this small size. Look at the preview and check that your eyes are level, your nose is near the centre, and nothing important is cut off at the sides.",
+      "Save the result as a JPEG for a photo of a person, or as a PNG if the image is a logo or a simple graphic with sharp edges. A 200 by 200 JPEG of a face is often between 10 and 40 kilobytes, which fits most form limits, but check your form if it states a limit in kilobytes. If the file is too large, lower the quality to 75 or 70 and preview it again. If it is too small in kilobytes but looks fine, leave it alone, because a tiny file is not a problem unless the form sets a minimum size.",
+      "Do not start from a photo that is already 200 by 200 and try to make it look better by saving it again, because each save loses a little detail. Do not enlarge a 100 by 100 photo to 200 by 200 and expect it to look sharp, because the extra pixels are guessed, not real. Watch out for a crop that cuts off the top of your hair or one ear, and for a photo that is tilted, because a tilt is very easy to see in a square. When the preview looks clear at full size, save it, check the file details read 200 by 200, and upload that exact file.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to resize a photo to 300 by 300 pixels", href: "/guides/resize-photo-to-300x300-pixels" },
+      { label: "How to resize a photo to 200 by 250 pixels", href: "/guides/resize-photo-to-200x250-pixels" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+    ],
+  },
+  {
+    slug: "resize-photo-to-200x250-pixels",
+    title: "How to resize a photo to 200 by 250 pixels",
+    description: "Resize a photo to 200 by 250 pixels for a small tall form photo, with a head and shoulders crop that fits NTS and BISE style photo boxes.",
+    updated: "2026-11-29",
+    body: [
+      "A 200 by 250 pixel photo is a small tall rectangle, 200 pixels wide and 250 pixels high. It shows up in small photo boxes on admission forms, test registration pages, and job application portals, including the kind of box used by NTS and BISE style forms in Pakistan. The height is 25 percent larger than the width, so it suits a head and shoulders photo, but it leaves little room for error. Your face has to be centred, your shoulders have to sit near the bottom, and the background has to stay plain, or the photo will look cramped.",
+      "The ratio is 4 to 5, which is the same shape as a 4 by 5 inch print, only much smaller. That shape is wider than a passport photo and shorter than a full portrait, so a normal phone photo, which is usually much taller, will need a clear crop. Do not try to fit the whole body into this box, because the face will shrink to a few dozen pixels and become hard to recognise. Aim for your head to take up about half the height of the final image, with your shoulders filling the lower quarter and a small space above your hair.",
+      "Use an original photo that is at least 600 pixels on its short side, so the crop down to 200 by 250 stays crisp. Take the photo against a plain light wall, with daylight on your face and no strong shadow behind you. Face the camera directly, keep both eyes open, and keep your expression neutral. Wear a plain shirt with a collar if you can, because a collar helps the shoulders read clearly in a small image. Avoid a photo where your head is turned, because a turned head wastes width in a narrow frame.",
+      "Visit the PakCompress home page at pakcompress.vercel.app, upload your photo, and open the cropper. Enter 200 as the width and 250 as the height, and lock the ratio so the frame stays at 4 to 5 while you move it. Place the frame so your eyes are about one third down from the top and your chin is near the middle of the frame. Pull the frame in until your head and shoulders fill it, but leave a thin margin of background on each side. Preview the result at 100 percent and check that your face is not cut at the forehead or the chin.",
+      "Export the photo as a JPEG, which is the format most admission and test forms accept. A clear 200 by 250 JPEG is usually between 15 and 50 kilobytes, and many forms set a limit near 50 or 100 kilobytes, so read your form before you save. If the file is over the limit, reduce the quality from 85 to 75, then to 65 if you must, and look at the preview each time. Stop if the edges of your hair or your shirt start to look rough. Confirm the saved file reads 200 by 250 pixels, and keep that exact file for the upload step.",
+      "A common mistake with this size is to upload a square photo and let the form stretch it to 200 by 250, which makes the face look long and thin. Another mistake is to crop so tight that the top of the hair is missing, which looks like an error even if the form accepts it. Check the photo on a phone screen as well as a computer screen, because many people submit from a phone and only notice a bad crop there. If the form gives a different width, height, or file size limit, follow the form, not this guide, and resize from the original photo again.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "NTS photo size: how to resize a photo for NTS forms", href: "/guides/nts-photo-size" },
+      { label: "BISE Lahore photo size: how to resize a photo for BISE Lahore forms", href: "/guides/bise-lahore-photo-size-guide" },
+      { label: "BISE Karachi photo size: how to resize a photo for BISE Karachi forms", href: "/guides/bise-karachi-photo-size-guide" },
+      { label: "How to resize a photo to 200 by 200 pixels", href: "/guides/resize-photo-to-200x200-pixels" },
+    ],
+  },
+  {
+    slug: "resize-photo-to-300x300-pixels",
+    title: "How to resize a photo to 300 by 300 pixels",
+    description: "Resize a photo to 300 by 300 pixels for a larger square profile or form photo, with enough detail for a clear face and a clean square crop.",
+    updated: "2026-11-29",
+    body: [
+      "A 300 by 300 pixel photo is a square that is half as wide again as a 200 by 200 square, and it holds more than twice as many pixels in total. That extra detail makes it a good choice for a profile picture, a staff directory photo, a student card, or an online form that shows the photo at a medium size. You can see eyes, hair, and a smile clearly at 300 by 300, where the same photo at 200 by 200 would look softer. Even so, it is still a small image, so a busy background or a distant face will not work well. Check your form first, because some ask for 300 by 300 and others ask for a different square.",
+      "The ratio is 1 to 1, so the width and the height are equal, and the crop has to be square. At 300 pixels, the image prints at about 25 millimetres across at 300 dots per inch, which is about one inch, so it is suited to a small printed box as well as a screen. A 300 by 300 photo is large enough to show on a phone or a laptop without looking blocky, but it is not large enough for a full page print. When you crop, think in thirds: your eyes should sit near the top third line, and your face should fill most of the middle of the square.",
+      "Start from an original that is at least 600 by 600 pixels, and 900 by 900 or larger is better, because shrinking down keeps edges clean. Use a photo taken in soft daylight, with your face well lit and the background plain and light. A photo taken from about an arm length away with a phone front camera can work, but a photo taken by someone else from about one metre away is usually sharper and straighter. Keep your head level, look at the lens, and leave a little space above your hair so the square crop does not cut into it.",
+      "Open the home page tool at PakCompress, pakcompress.vercel.app, and upload the photo. In the cropper, choose the square shape and enter 300 for the width and 300 for the height. Drag the frame until your face is centred, then use the zoom control to set the size of your head inside the frame. Your head should fill about 60 to 70 percent of the width, with your shoulders near the bottom edge and a small gap above your hair. Check the preview closely, look at the edges of your hair and the line of your shoulders, and adjust the frame before you save.",
+      "Save the photo as a JPEG when it is a photo of a person, because JPEG handles skin tones well and keeps the file small. A clear 300 by 300 JPEG is often between 20 and 80 kilobytes, depending on the detail in the background and the quality you pick. If your form sets a limit, such as 100 kilobytes, aim to stay well under it, and lower the quality from 90 to 80 if you need to. If the image is a logo with flat colours and sharp lines, use PNG instead, because JPEG can blur those edges. After saving, open the file details and confirm the size reads 300 by 300 pixels.",
+      "The main risk at 300 by 300 is a crop that is almost right but not quite, such as a head that sits too high, one shoulder cut off, or a tilt that is easy to spot in a square. Another risk is to save the photo, then open it in another app and crop it again, which throws away pixels and makes the face softer. Work from the original photo each time you need a new size, and keep the final file under a clear name, such as photo 300 by 300, so you do not upload the wrong version by mistake. If the form asks for a different size, resize from the original, not from this file.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to resize a photo to 200 by 200 pixels", href: "/guides/resize-photo-to-200x200-pixels" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to compress an image to 100 KB for a job portal in Pakistan", href: "/guides/compress-image-to-100kb-for-job-portal" },
+    ],
+  },
+  {
+    slug: "resize-image-on-mobile-phone",
+    title: "How to resize and compress a photo on your phone",
+    description: "Resize and compress a photo on Android or iPhone in the browser, with no app to install, using the PakCompress cropper and a download you can find again.",
+    updated: "2026-11-29",
+    body: [
+      "You can resize and compress a photo on your phone without installing an app, using only the browser that is already on the device. This works on Android in Chrome and on iPhone in Safari, and it is useful when a form asks for a smaller photo while you are away from a computer. The steps are the same in outline on both phones: open the tool, pick a photo from your gallery or take a new one, set the size, and download the result. The screen is smaller, so take your time with the crop, and check the preview before you save.",
+      "On Android, open Chrome, go to the PakCompress home page at pakcompress.vercel.app, and tap the upload button. Chrome will ask whether to use the camera or the gallery, so pick the gallery for a photo you already took, or the camera for a new one. On iPhone, open Safari, go to the same home page, tap upload, and choose Photo Library or Take Photo. If the browser asks for permission to use your photos, allow it for this session. Pick a photo that is sharp and well lit, because a blurry photo will not get sharper when you resize it.",
+      "Once the photo is loaded, open the cropper and drag the frame with one finger to place it over your face or subject. Use two fingers to pinch in or out to zoom, and drag with one finger to move the frame. On a small screen, it helps to turn the phone sideways for a wider view of the cropper, then turn it back to read the size boxes. Type the width and height your form asks for, such as 413 by 531 for a passport photo or 300 by 300 for a square, and lock the ratio if the tool offers that option. Check the preview before you move on.",
+      "After the crop looks right, set the output format and quality. Pick JPEG for a photo of a person, because it keeps the file small, and start at a quality of 80, which is clear for most forms. If the file is still too large for your form, lower the quality to 70, then to 60, and preview it after each change. Tap the download or save button, and wait for the download to finish before you close the tab. On Android, the file usually lands in the Downloads folder, and on iPhone it usually lands in Downloads inside the Files app.",
+      "Finding the file again is the step most people miss on a phone. On Android, open the Files app or the Downloads folder in Chrome and look for the file name and the time you saved it. On iPhone, open the Files app, tap Browse, then tap Downloads, and look for the newest file. Tap the file once to preview it, and check that it looks clear and that the crop is right. If you cannot find it, check the browser download list, which shows the name and the location. Rename the file if you can, so you do not mix it up with the original photo.",
+      "A few phone habits cause most failures, so watch for them. Do not work on a photo while your battery is low and the browser may close, and do not switch to another app in the middle of a download. If the page feels slow, close other tabs and try again on a stable Wi-Fi connection, because a weak mobile signal can stop an upload halfway. If the cropper feels too small to control, zoom the page in with two fingers, or use a photo that is already close to the shape you need. When the downloaded file looks right, upload that file to the form, not the original from your gallery.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+      { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+      { label: "How to compress an image to 500 KB", href: "/guides/compress-image-to-500kb" },
+    ],
+  },
+  {
+    slug: "check-photo-size-in-kb-on-phone",
+    title: "How to check a photo size in KB on your phone before you upload it",
+    description: "See the exact KB size, dimensions, and format of a photo on Android and iPhone before you send it to a form.",
+    updated: "2026-11-29",
+    body: [
+      "Most upload forms reject a photo for one simple reason, the file is bigger than the limit, and the phone never warned you. A photo that looks normal on your screen can be 3 MB, 5 MB, or even 8 MB, because modern phones save high detail by default. Checking first takes less than a minute, and it saves you from a failed upload or a form that clears your other fields. You need three facts, the file size in KB, the width and height in pixels, and the format, usually JPG, PNG, or HEIC. With those, you can decide in seconds whether to send the photo, shrink it, or pick a different file.",
+      "On Android, open Gallery or Google Photos and tap the photo you want to check. Tap the three dots, the info icon, or swipe up on the photo, and a details panel will show the file size, the dimensions in pixels, and the format. On Samsung phones, the panel shows size in MB or KB, plus the date and the resolution, such as 4032 by 3024. On Pixel phones, Google Photos shows the same details under the three dot menu. If you use the Files app instead, long press the photo, tap Details, and you will see the size and the path. Write the number down before you open the form, so you are not guessing.",
+      "On iPhone, open Photos and tap the photo, then tap the small info icon at the bottom, or swipe up on the photo. The panel shows the format, the dimensions, the file size, and the date it was taken. A typical iPhone photo is 4032 by 3024 pixels and between 2 MB and 4 MB, which is far above a 100 KB or 200 KB form limit. If the size is shown in MB, multiply by 1,000 to get a rough KB figure, so 2.4 MB is about 2,400 KB. Note that iPhones often save photos as HEIC, and many university and job forms only accept JPG or PNG, so the format matters as much as the size.",
+      "The pixel size tells you how much room you have to shrink the photo without losing the detail that matters. A passport style photo needs a clear face, not a huge canvas, so a photo that is 4000 pixels wide can be reduced to 800 or 1000 pixels wide and still look sharp on screen and in print. A signature or a scanned document needs readable text, so keep the width near 1000 to 1200 pixels and check the letters after you shrink it. If the form also lists a pixel limit, compare that number with the dimensions on your phone before you change anything. When both the KB size and the pixel size are above the limit, shrink the pixels first.",
+      "Once you know the numbers, compare them with the form in a simple way. First, read the exact limit on the form, and note whether it says KB, MB, or both, plus any pixel or format rule. Second, check your photo against each rule, one at a time, and mark which ones fail. Third, fix only what fails, so if the size is too big but the format is right, shrink the file and leave the format alone. Fourth, check the size again after you shrink it, because a photo that was 3,200 KB can drop to 180 KB after one resize, or stay at 400 KB if it has a lot of fine detail. Never trust a guess, always check the final file.",
+      "If the photo is still too big after a resize, try the free tool on the home page at pakcompress.vercel.app and pick the target size that matches your form. Open the tool, choose your photo, set the target, and let it make a smaller copy, then check the new file size on your phone before you upload it. Keep the original photo safe in your gallery, and upload only the smaller copy, so you can try again with a different target if the form still rejects it. Limits change from one form to another, so always read the current form first, and keep a note of the size that worked, so the next form takes half the time.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to resize and compress a photo on your phone", href: "/guides/resize-image-on-mobile-phone" },
+      { label: "How to compress an image to 10 KB", href: "/guides/compress-image-to-10kb" },
+      { label: "How to compress an image to 500 KB", href: "/guides/compress-image-to-500kb" },
+    ],
+  },
+  {
+    slug: "compress-image-to-500kb",
+    title: "How to compress an image to 500 KB",
+    description: "Shrink a photo to 500 KB for university, HEC, and job forms without losing the detail that matters.",
+    updated: "2026-11-29",
+    body: [
+      "A 500 KB target is one of the friendliest limits you will meet on a form, because most phone photos can reach it with a small resize and a little compression, and the result still looks good. A typical phone photo starts at 2 MB to 5 MB, which is 2,000 KB to 5,000 KB, so you need to cut it to about one tenth of its starting size. That sounds like a lot, but a photo that is 4000 pixels wide holds far more detail than a form needs, and JPG compression is very good at removing detail your eye will not miss. You do not need a paid app, a laptop, or any editing skill, just a clear target and one careful pass.",
+      "Start by checking the photo you plan to use. Open it on your phone, look at the details, and note the file size in KB, the width and height in pixels, and the format. If the photo is 4032 by 3024 pixels and 3,400 KB, a resize to 1600 pixels wide will usually bring it close to 500 KB on its own, and a quality setting near 80 will finish the job. If the photo is already small, such as 1200 pixels wide and 700 KB, a light compression pass at quality 80 or 85 may be enough, with no resize at all. Write the starting numbers down, so you can tell whether the tool did enough.",
+      "The two controls that matter are width and quality, and they work best together. Width sets how many pixels the photo keeps, and quality sets how much detail JPG keeps in each pixel. For a 500 KB target, try a width of 1600 pixels and a quality of 80 first, then check the result. If the file is still above 500 KB, drop the width to 1200 pixels and try again, or lower the quality to 70. If the file is well below 500 KB, such as 220 KB, you can raise the quality to 85 or the width to 1800 pixels and check again. A result between 350 KB and 500 KB is a good place to stop.",
+      "Check the result with your eyes, not just the number. Open the compressed photo at full size on your phone and look at the face, the hair, the edges of glasses, and any text in the background. A good 500 KB photo keeps the eyes sharp, the skin smooth, and the edges clean, with no blocky squares around the face. If the face looks blotchy or the background has visible blocks, the quality was set too low, so raise it by 5 or 10 points and try again. If the photo is a document or a certificate, zoom in and read the smallest line of text, because text shows compression damage before a face does.",
+      "This target fits a lot of real forms in Pakistan, including university admission portals, HEC attestation uploads, job applications, and profile photos, where limits of 500 KB, 1 MB, or 2 MB are common. For a passport style photo, a 500 KB file is more than enough, and the form will usually scale it down further on its own. For a scanned CNIC or a certificate, 500 KB keeps the text readable when the scan was made at a sensible resolution, near 150 to 200 DPI. Limits change from one form to another, so always read the current form before you start, and do not assume a size that worked last year will work this time.",
+      "To build the file, open the free tool on the home page at pakcompress.vercel.app, choose your photo, and enter 500 as the target size. Let the tool make a smaller copy, then check the new size on your phone before you upload it. Keep the original photo, and upload only the smaller copy, so you can try a different width or quality if the form still rejects it. If the first try lands at 620 KB, lower the quality by 5 points and try again, and if it lands at 310 KB, you can stop there, because a file under the limit is a file that uploads. Save a note of the settings that worked for the next form.",
+    ],
+    tools: [
+      { label: "Compress image to 500 KB", href: "/compress-image-to-500kb" },
+      { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+    ],
+  },
+  {
+    slug: "compress-image-to-10kb",
+    title: "How to compress an image to 10 KB",
+    description: "Reach a very tight 10 KB target for tiny icons and signatures, with honest advice on when it will not work.",
+    updated: "2026-11-29",
+    body: [
+      "A 10 KB limit is a very tight target, and you should know that before you start, because most normal photos cannot reach it and still look good. A phone photo of a face starts at 2,000 KB to 5,000 KB, so reaching 10 KB means cutting it to less than one percent of its starting size. That is possible only when the picture itself is very small and very simple, such as a tiny icon, a plain signature on a white background, or a small logo with flat colours. If your file is a normal photo of a person, a group, or a busy scene, 10 KB will make the face go soft, the edges blur, and the background turn into blocks.",
+      "The first step is to shrink the pixels hard, because pixels are the main reason a file is big. A photo that is 4000 pixels wide must come down to about 150 to 250 pixels wide for a 10 KB target, and a signature should be near 300 pixels wide and 100 pixels tall. At that size, a face is only a few dozen pixels across, so eyes, glasses, and hair lose their shape. A signature survives better, because it is a few dark lines on a plain background, and a simple icon survives best of all. If your picture needs a recognisable face, stop and check the form again.",
+      "The second step is to cut the quality and the colours. For a JPG, a quality setting near 50 to 60 is a fair starting point at this size, and going below 40 rarely helps, because the picture is already so small that the damage shows at once. For a PNG signature, the trick is different, because PNG keeps every pixel exactly, so a noisy scan with grey specks will stay big, while a clean black on white signature compresses well. Scan or photograph the signature on plain white paper in bright, even light, crop out the desk and the shadows, and keep only the signature itself. A clean crop can be the difference between 25 KB and 9 KB.",
+      "Check the result at the size it will be used, not at full screen zoom. Open the 10 KB file and view it at the size the form shows, which may be a small box about 2 cm wide. A signature that looks thin at full zoom may read clearly at that small size, and an icon that looks rough when you pinch to zoom may look fine in its real spot. Ask a simple question, can I read this, and can I tell what it is. If the answer is no, try a slightly larger width, such as 350 pixels, and a quality of 60, and see if the file still fits under 10 KB. If it does not fit, the picture is too detailed for this limit.",
+      "Many people meet a 10 KB limit in the wrong place, so check which file the form means. Some forms ask for a 10 KB signature and a 100 KB or 200 KB photo in two separate boxes, and mixing them up causes a needless failure. Others ask for a 10 KB file because the system is old and the box was set years ago, and the help desk can confirm a larger size if you ask. Limits change, and forms are sometimes wrong, so read the current form, check the exact box, and if the limit looks impossible for a face photo, contact the office or check the help page before you spend an hour shrinking a photo that was never meant to be that small.",
+      "To try the target, use the free tool on the home page at pakcompress.vercel.app and set the target to 10 KB. Open the tool, choose your picture, enter 10 as the target, and let it make a smaller copy, then check the new size and open the file to look at it. Keep the original safe, and upload only the smaller copy. If the first try lands at 18 KB, lower the width by 50 pixels and try again, and if it lands at 8 KB but the face is a blur, accept that the picture is not suited to this limit and ask the form owner for a larger allowance. A file that fits the limit but cannot be read is not a success.",
+    ],
+    tools: [
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+      { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+      { label: "How to compress an image to 20 KB for a CNIC upload in Pakistan", href: "/guides/compress-image-to-20kb-for-cnic" },
+    ],
+  },
+  {
+    slug: "compress-pdf-to-50kb",
+    title: "How to compress a PDF to 50 KB",
+    description: "Shrink a PDF to 50 KB for tight form limits, with clear advice on when to split it or re-scan it.",
+    updated: "2026-11-29",
+    body: [
+      "A 50 KB PDF limit is very tight, and most multi page PDFs cannot reach it, so the first honest step is to check what your PDF holds. A single page of plain typed text can fit in 50 KB easily, because text takes very little space. A single page with one photo can fit if the photo is small and the scan is clean. But a five page scanned document, a PDF with photos on every page, or a certificate with a stamp and a seal will usually start at 1 MB to 5 MB, which is 1,000 KB to 5,000 KB, and no compression setting will squeeze that down to 50 KB without making it unreadable. Knowing this early saves you from trying the same file ten times.",
+      "Open the PDF and count the pages, then look at what is on each page. If it is one or two pages of text, you have a real chance, and compression plus a lower image quality should get you close. If it is three or more pages, or if each page is a full colour scan, the size is coming from the images, not the text, and you need a different plan. Divide the file size by the number of pages to get a rough size per page. A PDF that is 2,400 KB over 6 pages is about 400 KB per page, so even a strong compression pass would need to cut each page to about 8 KB. That maths tells you to split or re-scan.",
+      "If the PDF is one or two pages, try compression with the images set low. Scanned pages are pictures, so the image quality inside the PDF is the main lever, and a setting near 72 to 100 DPI is enough for text on a screen, while 150 DPI is a safer choice if the form prints the file. Lower the colour depth if the tool offers it, because a black and white scan of text is far smaller than a full colour scan of the same page, and the text reads just as well. After the pass, open the new PDF, zoom to 100 percent, and read the smallest line. If the letters are sharp and the numbers are clear, the file is usable.",
+      "If the PDF is too long for 50 KB, split it before you compress it. Many forms that ask for 50 KB only need one page, such as the first page of a certificate, the page with your name, or the page with a signature, and the rest can go in a second upload box or stay out entirely. Read the form and check which pages it actually asks for, because uploading all six pages when it only needs one is the most common cause of a 50 KB failure. Split the PDF to keep only the needed pages, then compress that smaller file. A two page file that started at 900 KB can often reach 60 KB to 80 KB after a split and a compression pass.",
+      "If splitting is not enough, re-scan the pages instead of fighting the old file. A scan made at 300 DPI in colour will always be big, while the same page scanned at 150 DPI in black and white, or in greyscale, can be a third of the size with text that still reads clearly. Place the page flat, use bright even light, and avoid shadows at the edges, because shadows and grey specks add noise that compression cannot remove. Scan one page at a time, check the size of each page, and build the PDF from the clean scans. A fresh clean scan often beats five rounds of compression on a noisy old scan.",
+      "To make a 50 KB PDF, use the free tool on the home page at pakcompress.vercel.app, choose your PDF, and enter 50 as the target size. Let it make a smaller copy, then check the new size and open the file to read every line. Keep the original PDF safe, and upload only the smaller copy. If the first try lands at 90 KB, split out a page you do not need or re-scan at a lower setting and try again. If it lands at 45 KB but the text is a blur, do not upload it, because a file that fits the limit but cannot be read will be rejected anyway. Limits change, so always read the current form before you start.",
+    ],
+    tools: [
+      { label: "Compress PDF to 50 KB", href: "/compress-pdf-to-50kb" },
+      { label: "Compress PDF to 100 KB", href: "/compress-pdf-to-100kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to compress a PDF to 100 KB", href: "/guides/compress-pdf-to-100kb" },
+      { label: "How to compress a PDF to 200 KB", href: "/guides/compress-pdf-to-200kb" },
+      { label: "How to compress a PDF to 500 KB", href: "/guides/compress-pdf-to-500kb" },
+    ],
+  },
+  {
+    slug: "compress-pdf-to-500kb",
+    title: "How to compress a PDF to 500 KB",
+    description: "Shrink a PDF to 500 KB for common document limits, with scan settings that keep text readable.",
+    updated: "2026-11-29",
+    body: [
+      "A 500 KB limit is a common one for documents, and most PDFs can reach it without losing readable text, because the target is generous enough for several pages. A typical scanned PDF starts at 2 MB to 6 MB, which is 2,000 KB to 6,000 KB, and the bulk of that size comes from the images of the pages, not from the text itself. A five page document at 500 KB works out to about 100 KB per page, which is plenty for clean text and a small photo or stamp. A ten page document at the same limit is about 50 KB per page, which still works if the pages are mostly text. This guide shows you how to reach 500 KB and keep the words sharp.",
+      "Start by checking the PDF you have. Open it, count the pages, and note the file size, then divide the size by the page count to see how much each page costs. A PDF that is 3,000 KB over 5 pages is 600 KB per page, so you need to cut each page to about a sixth of its size. A page that is a full colour photo needs far more cutting than a page of typed text. If the PDF was made from a Word file, it may already be small, and a light compression pass may be enough. If it was made from phone photos of pages, the images are the problem.",
+      "The scan setting matters more than any later trick, so get it right when you scan. For documents that will be read on screen or printed at normal size, 200 DPI in greyscale is a good choice, because it keeps letters sharp while keeping each page near 80 KB to 120 KB. A 300 DPI colour scan of the same page can be 400 KB or more, with no benefit you can see in the text. If the page has a photo that must stay in colour, scan that page in colour and the text pages in greyscale, then combine them. Place each page flat, use even light, and crop out the desk, because a wide border of desk and shadow adds size and noise to every page.",
+      "When you compress, use the image quality inside the PDF as the main lever, and keep the text layer if the PDF has one. A quality setting near 70 to 80 usually brings a scanned page down well while keeping the letters clean, and a setting near 60 is worth trying if the file is still above 500 KB. After the pass, open the new PDF and read it at 100 percent zoom, page by page, including the smallest footnotes, the numbers in tables, and the text near stamps and signatures. If a number is hard to read, raise the quality by 5 points and try again, because a document that fits the limit but hides a digit is not ready.",
+      "This target fits a lot of real uploads, including admission forms, job applications, HEC documents, bank forms, and visa checklists, where a single PDF of a few pages must stay under 500 KB or 1 MB. For a CV with a photo, 500 KB is easy, because the text is small and the photo is one image. For a set of certificates, 500 KB works if each certificate is one clean page, but it gets tight if each page is a colour photo of a framed certificate on a wall. In that case, re-scan the certificates flat on a scanner or a clean surface, crop to the paper edge, and the size will drop fast. Limits change from one form to another, so always read the current form.",
+      "For the final file, open the free tool on the home page at pakcompress.vercel.app, choose your PDF, and enter 500 as the target size. Let it make a smaller copy, then check the new size and open the file to read every page. Keep the original PDF safe, and upload only the smaller copy, so you can try a different quality if the form still rejects it. If the first try lands at 640 KB, lower the image quality by 5 points and try again, and if it lands at 380 KB with clear text, you can stop there, because a file under the limit is a file that uploads. Save a note of the scan setting that worked.",
+    ],
+    tools: [
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "How to compress a PDF to 200 KB", href: "/guides/compress-pdf-to-200kb" },
+      { label: "How to compress a PDF to 100 KB", href: "/guides/compress-pdf-to-100kb" },
+      { label: "HEC photo size for attestation and scholarships in Pakistan", href: "/guides/hec-photo-size-attestation" },
+    ],
+  },
+  {
+    slug: "spsc-photo-size-guide",
+    title: "SPSC photo size: how to resize a photo for SPSC forms",
+    description: "Resize a photo to under 50 KB for Sindh Public Service Commission forms, with a signature under 20 KB and documents under 200 KB.",
+    updated: "2026-11-29",
+    body: [
+      "Sindh Public Service Commission forms ask for a small, clear photo, and the usual limit is under 50 KB. That limit applies to jobs advertised for Karachi, Hyderabad, Sukkur, Larkana, and other districts in Sindh, from lecturers and subject specialists to assistants, clerks, and medical officers. Before you touch your photo, read the advertisement for your own post and note the exact limit printed there, because SPSC changes its instructions between advertisements. A limit that worked for a lecturer post in March may not match a health department post in November, so treat 50 KB as a typical target, not a promise. Keep your advertisement open in a second tab while you prepare the files.",
+      "Start with a recent passport photo taken against a plain light background, with your face looking straight at the camera and both ears visible. Do not use a wedding photo, a group picture cropped to one face, or a selfie taken in a car, because poor framing can lead to rejection. A scanned studio print often comes out at 2 MB or more. Save the scan as a JPG, then crop it tight around your head and shoulders, leaving space above your hair. The crop matters as much as the file size, because a wide shot wastes pixels on the wall behind you.",
+      "To bring the file under 50 KB, open the PakCompress home page and use the photo compressor there. Choose the 50 KB target, upload your cropped JPG, and let the tool shrink it while keeping your face sharp enough to recognise. Download the result and check its size on your phone or computer before you go near the SPSC portal. If it is 48 KB, you are ready. If it is 52 KB, run it once more with a slightly lower quality setting and check again. Do not rename a 2 MB file and hope the portal accepts it, because the portal reads the real size, not the name. Keep a copy of the compressed photo in a folder named for the post you are applying to.",
+      "Your signature needs the same care, and its usual limit is under 20 KB. Sign on plain white paper with a black or blue pen, using the same signature you use on your CNIC and bank forms. Photograph it in bright daylight or scan it, then crop out the desk, the table edge, and any shadow. A signature photographed at an angle looks slanted on the form, so hold the camera straight above the paper. Compress the cropped signature to under 20 KB with the same tool, and check that the lines are still dark and complete. A faint signature that fades at the edges can look like a blank box after compression, so test it at full size on your screen first.",
+      "Many SPSC posts also ask for scanned documents, and those files are usually limited to under 200 KB each as a PDF. That covers your CNIC, your degree, your domicile, and your experience letter. Scan each page at a modest setting, not the highest quality your scanner offers, because a 300 dpi colour scan of one page can pass 1 MB on its own. Convert the scan to PDF, compress it to under 200 KB, and open it again to make sure every line of text is still readable. Check the corners too, because a folded corner can hide a date or a stamp. Save each PDF with a clear name, such as CNIC front, so you upload the right file to the right box.",
+      "The most common SPSC mistake is waiting until the last evening, when the portal is slow and a rejected photo leaves no time to fix it. Upload your photo, signature, and PDFs at least a day early, then open the preview page and look at each one. Check that your photo is upright, your signature is not upside down, and no document page is blank. If the portal shows an error about size, compress that one file again and re-upload it, rather than changing all your files. Keep the originals and the compressed copies together, and write down the advertisement number and the last date in a notebook, so a second application for another Sindh post starts from files you already trust.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "KPPSC photo size: how to resize a photo for KPPSC forms", href: "/guides/kppsc-photo-size-guide" },
+      { label: "BPSC photo size: how to resize a photo for BPSC forms", href: "/guides/bpsc-photo-size-guide" },
+      { label: "How to compress a photo to 50 KB for PPSC", href: "/guides/compress-photo-to-50kb-for-ppsc" },
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+    ],
+  },
+  {
+    slug: "kppsc-photo-size-guide",
+    title: "KPPSC photo size: how to resize a photo for KPPSC forms",
+    description: "Resize a photo to under 50 KB for Khyber Pakhtunkhwa Public Service Commission forms, with a signature under 20 KB and documents under 200 KB.",
+    updated: "2026-11-29",
+    body: [
+      "Khyber Pakhtunkhwa Public Service Commission forms for Peshawar, Mardan, Swat, Abbottabad, and Dera Ismail Khan usually ask for a photo under 50 KB, and that figure is the typical limit, not a fixed rule for every post. Teaching posts, police posts, health posts, and engineering posts each carry their own advertisement, and the advertisement is the only place that states the limit for your post. Read it line by line before you prepare anything, and note the photo limit, the signature limit, and the last date in the same place. KPPSC adverts have changed limits between rounds, so a friend who applied last year may be working from an old number. Work from your own advertisement, and keep it open while you resize.",
+      "Use a fresh passport photo with a plain background, taken in the last six months, with no cap, no sunglasses, and no filter. A photo taken at a family gathering, even if you look good in it, will fail the simple test of looking like an official record. Ask a studio in your city for a digital copy as well as prints, because the digital JPG is far easier to resize than a scanned print. When you crop it, keep your head in the centre, with space above your hair and your shoulders at the bottom edge. If the crop cuts off part of your chin or one ear, take the photo again, because a bad crop cannot be fixed by compression.",
+      "Open the PakCompress home page, pick the photo tool, and set the target to 50 KB. Upload your cropped JPG and download the smaller file it gives you, then check the size in your file manager. A result of 44 KB or 47 KB is fine, and a result of 51 KB needs one more pass at a lower quality. Look at the face after each pass, because heavy compression can blur the eyes and jaw. If the face looks soft, go back to the cropped original and try a smaller crop instead of pushing quality down further. Save the good version with the post name in its file name, so you do not mix it with an older photo.",
+      "For the signature, the usual KPPSC limit is under 20 KB. Sign your full name on white paper with a dark pen, in the style you use on official papers, and do not add flourishes that cross into the next line. Scan it or photograph it from directly above, in good light, so the paper looks white and the ink looks black. Crop close to the signature, leaving only a thin white border, and compress it to under 20 KB. Open the compressed file and zoom in, because a signature that looked fine as a thumbnail can turn out broken or faded when viewed large. If a stroke has vanished, use a darker pen and sign again, rather than trying to darken a weak scan.",
+      "Documents for a KPPSC application are often asked as PDFs under 200 KB each, including your CNIC, domicile, degrees, and any experience certificate. A phone photo of a degree saved as a PDF can easily reach 800 KB, so convert it properly and compress it before upload. Use a flat surface, keep the page straight, and check that the degree number, the university seal, and the date are all clear after compression. If a page has writing on both sides, scan both sides and keep them in one PDF under 200 KB. Name each file plainly, for example degree PDF, so you can find it fast when the form asks for it.",
+      "A frequent KPPSC problem is a challan or a fee receipt uploaded in the photo box by mistake, which then blocks the whole form. Keep your photo, signature, challan, and degree files in separate folders, and check the label above each upload box before you pick a file. After you upload, use the preview screen and confirm that the photo shows your face, the signature shows your name, and each PDF opens to the right page. If the portal is slow in the evening, try again in the morning instead of pressing upload five times, because repeated clicks can create duplicate entries. Submit early, save the tracking number, and keep a printed copy of the final form.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "SPSC photo size: how to resize a photo for SPSC forms", href: "/guides/spsc-photo-size-guide" },
+      { label: "BPSC photo size: how to resize a photo for BPSC forms", href: "/guides/bpsc-photo-size-guide" },
+      { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+    ],
+  },
+  {
+    slug: "bpsc-photo-size-guide",
+    title: "BPSC photo size: how to resize a photo for BPSC forms",
+    description: "Resize a photo to under 50 KB for Balochistan Public Service Commission forms, with a signature under 20 KB and documents under 200 KB.",
+    updated: "2026-11-29",
+    body: [
+      "Balochistan Public Service Commission forms for Quetta, Gwadar, Turbat, Khuzdar, and Zhob usually ask for a photo under 50 KB, and applicants should treat that as the common size, not the official size for every post. Each BPSC advertisement sets its own terms, and those terms can differ between a lecturer post, a medical officer post, and a clerk post, so the advertisement for your post is the document that counts. Download it, read the upload instructions, and write the limits down before you start. Internet in many parts of Balochistan is slower than in Lahore or Karachi, so a large photo wastes time on every failed upload. A small file uploads fast and fails less often, which matters near the deadline.",
+      "Take a new passport photo against a plain wall, with even light on your face and no shadow across one cheek. Do not use a photo where you are wearing a shawl over your head in a way that hides your hairline, or a photo taken years ago when you looked very different, because the form is meant to identify you on the test day. A studio in Quetta or your district town can give you a digital JPG, which is the best starting point. Crop the JPG so your face fills most of the frame, with your shoulders visible at the bottom. Keep the crop straight, because a tilted head in a small photo looks careless and can be hard to match at the test centre.",
+      "To resize, go to the PakCompress home page and open the image compressor. Set the target size to 50 KB, upload the cropped photo, and download the compressed copy. Check the file size at once, and check the face as well, because a photo that is small enough but too blurry is still a poor upload. A clean result is often between 40 KB and 49 KB, with the eyes, nose, and mouth still clear. If your first try lands at 55 KB, run the same cropped original again with a slightly lower quality, and do not keep compressing the already compressed file, because each extra pass makes the face softer. Store the final photo in a folder with the advertisement number in its name.",
+      "The signature for a BPSC form is usually limited to under 20 KB. Sign on a clean white sheet with a black pen, using the signature you already use on your CNIC and your bank account. Do not sign in pencil, and do not sign on lined paper, because the lines show through after scanning and make the signature hard to read. Photograph the paper in daylight, crop tightly around the signature, and compress it to under 20 KB. Look at the result at full size, and make sure no letter is cut off at the edge. If the ink looks grey instead of black, sign again with a fresh pen and take the photo in stronger light.",
+      "Supporting papers for BPSC posts, such as your CNIC, local certificate, domicile, and degree, are often asked as PDFs under 200 KB each. A colour scan at the highest setting can produce a file far above that limit, so scan at a normal setting and compress the PDF before you upload it. Open the compressed PDF and read every line, including the small print near the stamp and the date at the bottom. If a page is upside down, rotate it before you compress it, because a rotated PDF is easy to miss in a hurry. Keep one PDF per document, and give each a short clear name, so you do not upload your domicile where your degree belongs.",
+      "Many BPSC applicants lose a day because they prepare files on a phone with almost no storage left, and the portal times out while the phone struggles. Free up space first, keep your photo, signature, and PDFs in one folder, and test the upload two days before the closing date. On the preview page, check that the photo is the right person, the signature is the right way up, and each PDF is the document its label asks for. If one file is rejected for size, fix only that file and upload it again. After the form is submitted, save the confirmation page as a PDF and note your roll number slip date, because the test centre will check your photo against the person who walks in.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "SPSC photo size: how to resize a photo for SPSC forms", href: "/guides/spsc-photo-size-guide" },
+      { label: "KPPSC photo size: how to resize a photo for KPPSC forms", href: "/guides/kppsc-photo-size-guide" },
+      { label: "How to compress a photo to 50 KB for PPSC", href: "/guides/compress-photo-to-50kb-for-ppsc" },
+    ],
+  },
+  {
+    slug: "bise-lahore-photo-size-guide",
+    title: "BISE Lahore photo size: how to resize a photo for BISE Lahore forms",
+    description: "Resize a photo to 200 by 250 px and under 50 KB for BISE Lahore exam forms, with a signature under 20 KB and documents under 200 KB.",
+    updated: "2026-11-29",
+    body: [
+      "Board of Intermediate and Secondary Education Lahore exam forms for matric and intermediate students usually ask for a photo of 200 by 250 px and under 50 KB, the typical size in the presets, not a fixed official rule for every session. A regular form, a private candidate form, and a supplementary exam form can each carry different notes, so read the instructions on your own form and the notice from your school or college before you resize anything. A student in Lahore, Kasur, Sheikhupura, or Nankana Sahib should work from the form in front of them, not from a classmate who applied in a different session. Keep the instructions open, because the size and file type are printed there and change more often than students expect.",
+      "Start with a school photo taken against a plain light background, in your uniform if your school asks for it, with your face straight to the camera and your hair neat. Do not use a photo from a picnic, a cricket match, or a family event, and do not use one where another student stands half behind you. The board uses this photo on your admission form, your roll number slip, and your result card, so it needs to look like you on exam day. Ask your school office or a nearby studio for a digital JPG, and crop it to 200 by 250 px, a portrait shape, taller than wide. Keep your head centred, with space above your hair and your shoulders at the bottom.",
+      "To get the file under 50 KB at that size, use the photo tool on the PakCompress home page. Upload your cropped JPG, set the target to 50 KB, and download the result, then check both the size and the dimensions. A file at 200 by 250 px and 42 KB is ready, while one at 200 by 250 px but 60 KB still needs one more pass at lower quality. Do not stretch a wide photo to fit the portrait box, because stretched faces look wrong and the board office can spot them at once. If your photo is wide, crop it to portrait first, then resize it to 200 by 250 px, and only then compress it to under 50 KB.",
+      "Your signature on a BISE Lahore form is usually limited to under 20 KB, and it should match the signature you will use on your answer sheets. Sign on white paper with a blue or black pen, writing your name the same way each time, without a drawing or long underline crossing the border. Photograph it from above in bright light, crop close to the writing, and compress it to under 20 KB. Check that the full signature is inside the frame, because a signature that runs off the edge looks incomplete on the form. If you are a private candidate, your parent or guardian may also need to sign, so keep the two signatures in separate files and label them clearly.",
+      "Documents attached to a BISE Lahore form, such as a previous result card, a CNIC or B form, and a migration certificate, are often asked as PDFs under 200 KB each. Scan each document flat, with no finger holding the corner and no shadow across the marks table. A phone scan in a dim room can turn a clear result card into a grey blur, so use daylight or a bright lamp, and check the marks and roll number after compression. Compress the PDF to under 200 KB, open it again, and confirm that the board seal and the date are still visible. Save each PDF with a name that matches the document, so your school clerk does not upload the wrong one.",
+      "The mistake that costs Lahore students the most time is leaving the photo until the school clerk is about to submit the whole class list. Prepare your 200 by 250 px photo, signature, and PDFs a week before the school deadline, and show them to your class teacher for a quick check. On the preview, confirm your name is spelled as on your B form, your photo is upright in portrait shape, and your date of birth matches your school record. If the portal rejects the photo for size, compress the same cropped original again, and do not upload a different photo in a rush. Keep a printed copy of the submitted form and your fee receipt, because you will need both if the board asks for a correction.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "BISE Karachi photo size: how to resize a photo for BISE Karachi forms", href: "/guides/bise-karachi-photo-size-guide" },
+      { label: "How to resize a photo to 200 by 250 pixels", href: "/guides/resize-photo-to-200x250-pixels" },
+      { label: "NTS photo size: how to resize a photo for NTS forms", href: "/guides/nts-photo-size" },
+      { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+    ],
+  },
+  {
+    slug: "bise-karachi-photo-size-guide",
+    title: "BISE Karachi photo size: how to resize a photo for BISE Karachi forms",
+    description: "Resize a photo to 200 by 250 px and under 50 KB for BISE Karachi exam forms, with a signature under 20 KB and documents under 200 KB.",
+    updated: "2026-11-29",
+    body: [
+      "Board of Intermediate and Secondary Education Karachi exam forms for SSC and HSC students usually ask for a photo of 200 by 250 px and under 50 KB, the typical size in the presets, not a fixed official rule for every session. A regular student from a Karachi school, a private candidate, and a supplementary exam student may each see different notes, so read the instructions on your own form before you resize a single file. The board office in Karachi updates its forms between sessions, and a size accepted last year may differ this year. Keep the form and board notice side by side, and note the photo size, file limit, and submission date in one place.",
+      "Use a recent photo against a plain background, face looking at the camera, no sunglasses, and no heavy filter. Do not use a photo taken at a wedding hall, on a beach, or in a car, and do not crop your face from a group photo, because the edges will be soft and the background messy. The photo will appear on your admit card and mark sheet, so it should match how you look on exam day. Get a digital JPG from a studio near your school, and crop it to 200 by 250 px, keeping your head in the middle and shoulders at the bottom edge. Check the crop on a phone screen, because a photo fine on a large monitor can look cramped on a small one.",
+      "Open the photo tool on the PakCompress home page, upload your 200 by 250 px JPG, and set the target to 50 KB. Download the compressed file and check its size and dimensions together, because both matter for a BISE Karachi form. A result of 200 by 250 px and 45 KB is ready, while one of 200 by 250 px and 58 KB needs another pass at a lower quality setting. Do not squeeze a square photo into the portrait frame, because the face will look narrow and the board may ask for a fresh photo. If the face turns blurry after compression, start again from the cropped original with a tighter crop, rather than compressing the blurred file again.",
+      "For the signature, the usual limit on a BISE Karachi form is under 20 KB. Sign on plain white paper with a black or blue pen, using the signature you plan for your exam answer books. Keep the signature inside one line, with no extra marks above or below it, and photograph it in good light from directly above. Crop the image close to the signature, leaving only a narrow white margin, and compress it to under 20 KB. Open the file and zoom in to confirm that every letter is complete, because a signature that is cut off at the end looks like a different name. If you sign differently each time, practise on scrap paper first and pick one version to use everywhere.",
+      "Papers sent with a BISE Karachi form, such as your B form or CNIC, your previous mark sheet, and a school leaving certificate, are often asked as PDFs under 200 KB each. Place each page flat on a table, keep the camera steady, and make sure the whole page is in frame, including the stamp and signature at the bottom. A scan taken at a slant will look tilted after compression, so take time to line it up. Compress each PDF to under 200 KB, then open it and read the name, roll number, and marks, because a small error can delay the admit card. Name each file after the paper it holds, so you do not send your mark sheet where your B form belongs.",
+      "Karachi students often run into trouble when a school or coaching centre collects photos late, and the whole batch is rushed through in one evening. Hand in your 200 by 250 px photo, signature, and PDFs three days before your school or centre asks for them, and ask to see the preview before they submit. Check your name matches your B form letter for letter, your photo is portrait shape and upright, and your date of birth is correct. If the portal rejects a file, fix that file from its original and upload it again, instead of swapping in a random photo from your gallery. Keep a copy of the submitted form, fee challan, and compressed files, because the board may ask for them if a correction is needed.",
+    ],
+    tools: [
+      { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+      { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+      { label: "Compress PDF to 200 KB", href: "/compress-pdf-to-200kb" },
+    ],
+    related: [
+      { label: "BISE Lahore photo size: how to resize a photo for BISE Lahore forms", href: "/guides/bise-lahore-photo-size-guide" },
+      { label: "How to resize a photo to 200 by 250 pixels", href: "/guides/resize-photo-to-200x250-pixels" },
+      { label: "NTS photo size: how to resize a photo for NTS forms", href: "/guides/nts-photo-size" },
+    ],
+  },
+  {
+    slug: "uhs-photo-size-guide",
+    title: "UHS photo size: how to resize a photo for UHS admission forms",
+    description: "Resize your photo, signature and documents for UHS Lahore medical admission forms with typical size limits and a simple check before you upload.",
+    updated: "2026-11-29",
+    body: [
+      "Applying to the University of Health Sciences Lahore for MBBS or BDS starts with the MDCAT admission form, and the photo upload is one of the first places where students get stuck. The typical limit for a UHS photo is under 100 KB, the signature is under 50 KB, and a scanned PDF document is under 500 KB. These are typical limits seen on past forms, not official rules, so check the official UHS admission page for the current year before you upload anything. Limits change between sessions, and the form will reject a file that is too large even if the rest of your details are correct.",
+      "Start with a clear passport style photo taken against a plain light background, with your face centred, both ears visible, and no cap, sunglasses, or filter. Ask a studio for a soft copy, or take one at home in daylight with a phone camera held at eye level. Save the original first, then make a copy for resizing, so you never lose the good version. A photo taken from an old CNIC scan or a cropped group photo often looks blurred after compression, and a blurred photo can slow down your application. A fresh photo takes five minutes and saves a lot of trouble later.",
+      "To resize the photo, open the PakCompress home page and use the image compressor there. Upload the copy of your photo, set the target size to 100 KB, and let the tool reduce the file while keeping the face clear. Download the result, then open it and zoom in to check that your eyes, name area, and edges are still sharp. If the photo looks soft or blocky, try a slightly higher quality setting and check the file size again. Keep the final file under 100 KB, and keep the file name simple, such as uhs-photo.jpg, so you can find it fast on form day.",
+      "Your signature needs the same care, with a typical limit under 50 KB. Sign on plain white paper with a black or blue pen, using the same signature you use on your CNIC and other official papers. Scan it or take a straight photo from above in good light, then crop close to the ink so there is little white space left. Resize it on the PakCompress home page to under 50 KB, and check that the lines are dark and readable. A faint pencil signature or a photo taken at an angle often fails to read well, so redo it if the strokes look grey or broken.",
+      "UHS forms also ask for scanned documents, and each PDF usually needs to stay under 500 KB. Common files are your CNIC or B-Form, domicile certificate, matric result card, and FSc result card or hope certificate if your result is still awaited. Scan each page at a readable setting, not the highest setting, because a very high scan can pass 500 KB on its own. If a PDF is too large, compress it on the PakCompress home page, then open every page and read the numbers, names, and dates again. A missing corner or a cut off roll number is a common reason for a form being sent back.",
+      "Before you submit, run a final check in this order. First, open the official UHS admission page and read the photo, signature, and document limits for this session. Second, check each file size on your phone or computer and confirm the photo is under 100 KB, the signature is under 50 KB, and each PDF is under 500 KB. Third, open each file and look at it with your own eyes. Fourth, upload one file at a time and wait for the green tick or success note before you move on. Keep copies of all final files in one folder, so you can re-upload fast if the form times out.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "NUST photo size: how to resize a photo for NUST admission forms", href: "/guides/nust-photo-size-guide" },
+      { label: "Punjab University photo size: how to resize a photo for PU admission forms", href: "/guides/pu-photo-size-guide" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+      { label: "HEC photo size for attestation and scholarships in Pakistan", href: "/guides/hec-photo-size-attestation" },
+    ],
+  },
+  {
+    slug: "nust-photo-size-guide",
+    title: "NUST photo size: how to resize a photo for NUST admission forms",
+    description: "Resize your photo, signature and documents for NUST admission forms with typical size limits and a simple check before you upload.",
+    updated: "2026-11-29",
+    body: [
+      "NUST admission for engineering, computing, and other undergraduate programmes runs through the NET entry test, and the online form asks you to upload a photo, a signature, and scanned documents before you can pick a test date. The typical limit for a NUST photo is under 100 KB, the signature is under 50 KB, and a scanned PDF document is under 500 KB. These are typical limits seen on past forms, not official rules, so check the official NUST admission page for the current session before you upload anything. The form can change its limits, and a file that worked last year may be rejected this year.",
+      "Take a fresh passport style photo for NUST, with a plain background, your face in the centre, and no hat, headphones, or heavy filter. A studio soft copy works well, and a home photo in daylight works too if the light is even and the camera is steady. Do not use a selfie taken from below, a cropped photo from a party, or a scan of an old school card, because those images lose detail when they are made smaller. Save the original photo in a safe folder first, then work on a copy, so you can start again if the resized version looks wrong.",
+      "Begin on the PakCompress home page, where the image compressor can bring the NUST photo under 100 KB. Upload the copy for the NET form, choose 100 KB as the target, then save the resized file. Open the downloaded photo and zoom in on your face to check that it is still clear and natural. If the skin looks patchy or the edges look rough, raise the quality a little and check the size again. The aim is a photo that is small in file size but still looks like you on the day of the NET test, because the same photo may be checked against your face at the test centre.",
+      "For the signature, sign on clean white paper with a dark pen, in the same style you use on your CNIC and bank papers. Take a straight photo from above or scan the page, then crop tight around the signature so there is almost no extra white paper left. Resize it on the PakCompress home page to under 50 KB. Open the result and check that every stroke is dark and complete. A signature written in light pencil, or one photographed in shadow, often turns faint after resizing. If that happens, sign again with a fresh pen and take the photo in brighter light.",
+      "NUST also asks for documents such as your CNIC or B-Form, matric result, and FSc result or first year mark sheet if you are applying on the basis of your first year result. For NUST, each scanned PDF is usually kept under 500 KB. Scan at a clear but modest setting, and check each page after scanning. Make sure your name, roll number, marks, and the board stamp are all readable. When a NUST PDF is over the limit, compress it on the PakCompress home page and open it again page by page. A page that is cut off at the edge or too dark to read will cause more delay than a slow upload.",
+      "Do a last check before you press submit on the NUST form. First, read the official NUST admission page for this session and note the exact limits shown there. Second, check the size of each file and confirm the photo is under 100 KB, the signature is under 50 KB, and each PDF is under 500 KB. Third, open each file and look at it as the checker will see it. Fourth, upload the files one by one and wait for each upload to finish. Save the final files in one folder named for NUST, so you can find them again when you print your admit card or attend the NET test.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "UHS photo size: how to resize a photo for UHS admission forms", href: "/guides/uhs-photo-size-guide" },
+      { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+    ],
+  },
+  {
+    slug: "lums-photo-size-guide",
+    title: "LUMS photo size: how to resize a photo for LUMS admission forms",
+    description: "Resize your photo, signature and documents for LUMS admission forms with typical size limits and a simple check before you upload.",
+    updated: "2026-11-29",
+    body: [
+      "LUMS admission for undergraduate programmes, including business, economics, and management studies, uses an online application with a photo, a signature, and a set of scanned documents. The typical limit for a LUMS photo is under 200 KB, the signature is under 50 KB, and a scanned PDF document is under 500 KB. These are typical limits seen on past forms, not official rules, so check the official LUMS admission page for the current cycle before you upload anything. LUMS updates its application each year, and the file limits on the live form are the only ones that count on the day you apply.",
+      "Your LUMS photo should look neat and recent, with a plain light background, your face centred, and no sunglasses, cap, or strong filter. A studio portrait works well, and so does a careful home photo taken in daylight with the phone at eye level and held steady. Avoid a photo taken at a wedding, a cropped group shot, or a scan of a faded school photo, because those images often turn soft when they are reduced in size. Keep the original file safe, and resize a copy, so you can try again without losing the best version you have.",
+      "For this resize, visit the PakCompress home page and open the image compressor listed there. Upload the copy, set the target size to 200 KB, and download the result. Open it and look closely at your face, hair, and shirt edges. The photo should still look clean and natural, not washed out or blocky. If it looks rough, try a higher quality setting and check that the file is still under 200 KB. LUMS allows a larger photo than many other universities, so you have more room to keep the quality up, but the file must still stay under the limit shown on the form.",
+      "Sign on plain white paper with a black or blue pen, using the signature you use on your CNIC and other official records. Scan the page or take a straight photo from above in bright, even light, then crop close to the ink. Resize the signature on the PakCompress home page to under 50 KB, and open it to check that the strokes are dark and unbroken. A signature in faint pencil, or one shot in shadow, can fade badly after compression. If the lines look grey, sign again with a darker pen and retake the photo, because a clear signature is read at several stages of the LUMS process.",
+      "LUMS asks for documents such as your CNIC or B-Form, O Level and A Level results or matric and FSc results, transcripts, and any SAT or test score report you plan to submit. At LUMS, each scanned PDF is usually kept under 500 KB. Scan each page at a readable setting, and check the grades, candidate number, and school name on every page. If a PDF is too large, compress it on the PakCompress home page, then open it again and read each page from top to bottom. A transcript page that is cut off or too dark to read can hold up your file, so fix the scan before you upload it.",
+      "Finish with a calm check before you submit the LUMS application. First, open the official LUMS admission page and read the photo, signature, and document limits for this cycle. Second, check each file size and confirm the photo is under 200 KB, the signature is under 50 KB, and each PDF is under 500 KB. Third, open each file and view it as an admissions reader would. Fourth, upload one file at a time and wait for the upload to complete before you move to the next field. Keep the final files in one LUMS folder on your computer, so you can reuse them if the portal asks you to upload a file again.",
+    ],
+    tools: [
+      { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" },
+      { label: "Compress image to 500 KB", href: "/compress-image-to-500kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+    ],
+    related: [
+      { label: "NUST photo size: how to resize a photo for NUST admission forms", href: "/guides/nust-photo-size-guide" },
+      { label: "IBA Karachi photo size: how to resize a photo for IBA admission forms", href: "/guides/iba-photo-size-guide" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+      { label: "How to compress an image to 500 KB", href: "/guides/compress-image-to-500kb" },
+    ],
+  },
+  {
+    slug: "pu-photo-size-guide",
+    title: "Punjab University photo size: how to resize a photo for PU admission forms",
+    description: "Resize your photo, signature and documents for Punjab University admission forms with typical size limits and a simple check before you upload.",
+    updated: "2026-11-29",
+    body: [
+      "Punjab University in Lahore runs admissions for a wide range of morning and evening programmes, from sciences and arts to law, commerce, and social sciences, and most applicants apply through an online form that asks for a photo, a signature, and scanned documents. The typical limit for a PU photo is under 100 KB, the signature is under 50 KB, and a scanned PDF document is under 500 KB. These are typical limits seen on past forms, not official rules, so check the official Punjab University admission page for the current session before you upload anything. PU departments can set their own dates and steps, and the live form shows the limits that apply to you.",
+      "Take a recent passport style photo with a plain background, your face centred, and no cap, sunglasses, or filter. A studio soft copy is a good choice, and a home photo in daylight also works if the phone is held steady at eye level. Do not use a photo from a social event, a cropped group photo, or a scan of an old college card, because those images often lose sharpness when they are made smaller. Save the original photo first, then make a copy to resize, so you can go back and try again if the first result looks blurred or washed out.",
+      "Go to the image compressor on the PakCompress home page and shrink the PU photo to under 100 KB. Put the copy into the tool, pick 100 KB as the target, and download the smaller file. Open the downloaded file and zoom in to check your face, eyes, and shirt. The photo should still look like you and stay clear at normal viewing size. If it looks blocky or the colours look off, raise the quality a little and check the file size again. PU merit lists and roll number slips may carry this photo, so it is worth spending two extra minutes to get a clean result.",
+      "For the signature, write your usual signature on plain white paper with a black or blue pen, the same one you use on your CNIC and exam forms. Scan it or take a straight photo from above in good light, then crop close to the ink so little white space is left. Resize it on the PakCompress home page to under 50 KB, and open the result to check that the strokes are dark and complete. A light pencil signature or a photo taken at a slant often turns faint after resizing. If the signature looks grey or broken, sign again with a fresh pen and retake it in brighter light.",
+      "PU forms often ask for your CNIC or B-Form, domicile certificate, matric result card, and intermediate result card, plus any quota, hafiz, or sports certificate that applies to you. For PU, each scanned PDF is usually kept under 500 KB. Scan at a clear but modest setting, and read each page after scanning to confirm your name, roll number, marks, and stamps are visible. When a PU PDF is over the limit, shrink it on the PakCompress home page and check it again page by page. A domicile page with a cut off seal or a result card with a missing line can send your form back for correction.",
+      "Before you submit, check the PU form in this order. First, open the official Punjab University admission page and read the photo, signature, and document limits for your programme and session. Second, check the size of every file and confirm the photo is under 100 KB, the signature is under 50 KB, and each PDF is under 500 KB. Third, open each file and look at it with fresh eyes. Fourth, upload one file at a time and wait for the confirmation mark before you move on. Keep all final files in one PU folder, so you can re-upload them fast if the portal logs you out or a department asks for the same file again.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "UHS photo size: how to resize a photo for UHS admission forms", href: "/guides/uhs-photo-size-guide" },
+      { label: "NUST photo size: how to resize a photo for NUST admission forms", href: "/guides/nust-photo-size-guide" },
+      { label: "How to compress an image to 200 KB for a university admission form", href: "/guides/compress-image-to-200kb-for-university" },
+    ],
+  },
+  {
+    slug: "iba-photo-size-guide",
+    title: "IBA Karachi photo size: how to resize a photo for IBA admission forms",
+    description: "Resize your photo, signature and documents for IBA Karachi admission forms with typical size limits and a simple check before you upload.",
+    updated: "2026-11-29",
+    body: [
+      "IBA Karachi admission for BBA, BS Accounting and Finance, BS Economics, and other undergraduate programmes runs through an online form and an aptitude test, and the form asks you to upload a photo, a signature, and scanned documents before your test slot is confirmed. The typical limit for an IBA photo is under 100 KB, the signature is under 50 KB, and a scanned PDF document is under 500 KB. These are typical limits seen on past forms, not official rules, so check the official IBA Karachi admission page for the current cycle before you upload anything. IBA can change its form between rounds, and the limits on the live page are the ones that matter.",
+      "Take a fresh passport style photo with a plain light background, your face centred, and no hat, sunglasses, or strong filter. A studio soft copy is ideal, and a home photo in daylight also works if the light is even and the camera is held at eye level. Do not use a photo from a trip, a cropped group picture, or a scan of an old school identity card, because those images often turn soft when reduced in size. Save the original first, then resize a copy, so you can start again if the resized photo looks wrong. This photo may be printed on your admit card, so it should look like you on test day.",
+      "Use the image compressor on the PakCompress home page to cut the IBA photo down to under 100 KB. Add the copy to the tool, set 100 KB as the target, and download the finished photo. Open the file and zoom in on your face to check that it is sharp and natural. If the photo looks patchy or the edges look rough, raise the quality a little and check the size again. Keep the file under 100 KB and give it a clear name, such as iba-photo.jpg, so you can find it quickly when the form asks for it. A clear photo also helps the staff at the test centre match your face to your admit card.",
+      "Sign on clean white paper with a black or blue pen, using the same signature you use on your CNIC and other official papers. Scan the page or take a straight photo from above in bright light, then crop tight around the ink so there is almost no extra white space. Resize the signature on the PakCompress home page to under 50 KB, and open it to check that every stroke is dark and complete. A signature in light pencil or one shot in shadow can fade after compression. If the lines look grey, sign again with a darker pen and retake the photo, because IBA may compare this signature with the one you write on test day.",
+      "IBA forms also ask for documents such as your CNIC or B-Form, matric result, intermediate result or A Level grades, and any SAT score report you plan to submit. At IBA, each scanned PDF is usually kept under 500 KB. Scan each page at a readable setting, and check your name, candidate number, grades, and the board or school stamp on every page. If a PDF is too large, compress it on the PakCompress home page and open it again to read each page. A score report with a cut off total or a result card that is too dark to read will delay your file, so fix the scan before you upload it.",
+      "Do a final check before you submit the IBA form. First, open the official IBA Karachi admission page and read the photo, signature, and document limits for this round. Second, check each file size and confirm the photo is under 100 KB, the signature is under 50 KB, and each PDF is under 500 KB. Third, open each file and view it as the admissions team will see it. Fourth, upload the files one by one and wait for each upload to finish before you move on. Keep the final files in one IBA folder, so you can find them again when you print your admit card or attend the aptitude test in Karachi.",
+    ],
+    tools: [
+      { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+      { label: "Compress PDF to 500 KB", href: "/compress-pdf-to-500kb" },
+      { label: "Compress on the home page", href: "/" },
+    ],
+    related: [
+      { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },
+      { label: "NUST photo size: how to resize a photo for NUST admission forms", href: "/guides/nust-photo-size-guide" },
+      { label: "How to compress an image to 100 KB for a job portal in Pakistan", href: "/guides/compress-image-to-100kb-for-job-portal" },
+    ],
+  },
 ];
 
 export function getGuide(slug: string): Guide | undefined {

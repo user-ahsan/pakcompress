@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "Compress image to 50KB online free - no upload | PakCompress",
@@ -60,6 +61,15 @@ export default function Page() {
         <details className="rounded-xl border p-4"><summary className="font-semibold">What is the difference between 20 KB and 50 KB?</summary><p className="mt-2 text-sm text-slate-600">20 KB is for signatures and small ID photos. 50 KB is for a main candidate photo. Do not compress a main photo down to 20 KB unless the form asks for it.</p></details>
       </div>
       <p className="mt-6 text-sm text-slate-500">Always check the official advertisement for the form you want. Requirements change.</p>
+      <RelatedLinks title="Related guides and tools" links={[
+        { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },
+        { label: "How to compress a photo to 50 KB for PPSC", href: "/guides/compress-photo-to-50kb-for-ppsc" },
+        { label: "How to resize a photo to 413 by 531 pixels for a passport size photo", href: "/guides/resize-photo-to-413x531-pixels" },
+        { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+        { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+        { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+        { label: "Compress image to 200 KB", href: "/compress-image-to-200kb" }
+      ]} />
     </div>
   );
 }

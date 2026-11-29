@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "Compress image to 20KB online free - no upload | PakCompress",
@@ -59,6 +60,15 @@ export default function Page() {
         <details className="rounded-xl border p-4"><summary className="font-semibold">What if my photo cannot reach 20 KB?</summary><p className="mt-2 text-sm text-slate-600">Crop tighter, use a plain background, and save as JPG. If the tool still cannot reach 20 KB at usable quality, it steps the pixel size down and shows you the final size before you download.</p></details>
       </div>
       <p className="mt-6 text-sm text-slate-500">Always check the official advertisement for the form you want. Requirements change.</p>
+      <RelatedLinks title="Related guides and tools" links={[
+        { label: "How to compress an image to 20 KB for a CNIC upload in Pakistan", href: "/guides/compress-image-to-20kb-for-cnic" },
+        { label: "How to compress a signature to 20 KB", href: "/guides/compress-signature-to-20kb" },
+        { label: "NADRA photo size: how to make a photo under 20 KB", href: "/guides/nadra-photo-size-20kb" },
+        { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+        { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+        { label: "Compress image to 100 KB", href: "/compress-image-to-100kb" },
+        { label: "How to compress an image to 10 KB", href: "/guides/compress-image-to-10kb" }
+      ]} />
     </div>
   );
 }

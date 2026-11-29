@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "NADRA photo size - 20 KB limit (typical) | PakCompress",
@@ -15,6 +16,15 @@ export default function Page() {
       <div className="mt-6"><Compressor defaultTarget={20} /></div>
       <h2 className="mt-8 text-xl font-bold">Photo size for NADRA</h2>
       <p className="mt-2 text-slate-700">Use 413 by 531 px for a passport size photo when the form asks for that size. Compress the photo to 20 KB with the tool above, then download it and check the size on your phone before you upload it.</p>
+      <RelatedLinks title="Related guides and tools" links={[
+        { label: "NADRA photo size: how to make a photo under 20 KB", href: "/guides/nadra-photo-size-20kb" },
+        { label: "How to compress an image to 20 KB for a CNIC upload in Pakistan", href: "/guides/compress-image-to-20kb-for-cnic" },
+        { label: "How to check a photo size in KB on your phone before you upload it", href: "/guides/check-photo-size-in-kb-on-phone" },
+        { label: "Compress image to 20 KB", href: "/compress-image-to-20kb" },
+        { label: "Compress image to 50 KB", href: "/compress-image-to-50kb" },
+        { label: "Compress on the home page", href: "/" },
+        { label: "HEC photo size", href: "/hec-photo-size" }
+      ]} />
     </div>
   );
 }

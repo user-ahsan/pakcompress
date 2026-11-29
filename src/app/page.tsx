@@ -38,7 +38,7 @@ export default function Home() {
           <p className="mt-3 max-w-2xl text-lg text-slate-700">Free, fast, and private. Pick 20 KB, 50 KB, 100 KB or 200 KB. Your file never leaves your browser.</p>
           <div className="mt-4 flex flex-wrap gap-2 text-sm">
             <span className="rounded-full bg-white px-3 py-1 border">No upload</span>
-            <span className="rounded-full bg-white px-3 py-1 border">Free — batch up to 10 files</span>
+            <span className="rounded-full bg-white px-3 py-1 border">Free, batch up to 10 files</span>
             <span className="rounded-full bg-white px-3 py-1 border">Works on mobile</span>
             <span className="rounded-full bg-white px-3 py-1 border">English, Urdu, Sindhi, Punjabi</span>
           </div>
@@ -82,7 +82,7 @@ export default function Home() {
       <section className="mx-auto max-w-6xl px-4 py-6">
         <h2 className="text-2xl font-bold">Guides</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          {GUIDES.slice(0, 6).map((g) => (
+          {GUIDES.slice(0, 12).map((g) => (
             <Link key={g.slug} href={`/guides/${g.slug}`} className="rounded-xl border p-4 hover:border-pak">
               <p className="font-bold">{g.title}</p>
               <p className="text-sm text-slate-600">{g.description}</p>
@@ -90,6 +90,37 @@ export default function Home() {
           ))}
         </div>
         <Link href="/guides" className="mt-4 inline-block font-semibold text-pak">See all guides</Link>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6">
+        <h2 className="text-2xl font-bold">Resize a photo to the right pixels</h2>
+        <p className="mt-2 text-slate-700">A form can ask for a pixel size as well as a KB limit. Pick the size your form asks for, resize it with the cropper on this page, then compress it to the KB limit.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <Link href="/guides/resize-photo-to-413x531-pixels" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Resize a photo to 413 by 531 pixels</p>
+            <p className="text-sm text-slate-600">Passport size, 35 by 45 mm at 300 DPI.</p>
+          </Link>
+          <Link href="/guides/resize-photo-to-200x200-pixels" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Resize a photo to 200 by 200 pixels</p>
+            <p className="text-sm text-slate-600">Square photo for small form uploads.</p>
+          </Link>
+          <Link href="/guides/resize-photo-to-200x250-pixels" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Resize a photo to 200 by 250 pixels</p>
+            <p className="text-sm text-slate-600">Tall, small photo for NTS and BISE forms.</p>
+          </Link>
+          <Link href="/guides/resize-photo-to-300x300-pixels" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Resize a photo to 300 by 300 pixels</p>
+            <p className="text-sm text-slate-600">Square photo for job portals and admissions.</p>
+          </Link>
+          <Link href="/guides/resize-image-on-mobile-phone" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Resize and compress a photo on your phone</p>
+            <p className="text-sm text-slate-600">Do the whole job in your phone browser, no app.</p>
+          </Link>
+          <Link href="/guides/check-photo-size-in-kb-on-phone" className="rounded-xl border p-4 hover:border-pak">
+            <p className="font-bold">Check a photo size in KB on your phone</p>
+            <p className="text-sm text-slate-600">Check the KB, pixels, and format before you upload.</p>
+          </Link>
+        </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6">

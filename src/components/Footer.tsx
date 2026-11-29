@@ -36,7 +36,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-200 py-4 text-center text-xs text-slate-500">Built by Ahsan Ali, Lahore, Pakistan. https://ahsanali.cc</div>
+      <div className="border-t border-slate-200 py-4 text-center text-xs text-slate-500">Built by <a href="https://ahsanali.cc" className="font-semibold text-pak hover:underline">Ahsan Ali</a>, Lahore, Pakistan.</div>
     </footer>
   );
 }

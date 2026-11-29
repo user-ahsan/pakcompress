@@ -26,6 +26,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         All guides
       </Link>
       <h1 className="mt-4 text-3xl font-bold">{g.title}</h1>
+      <p className="mt-2 text-sm text-slate-500">Written by <a href="https://ahsanali.cc" className="font-semibold text-pak hover:underline">Ahsan Ali</a></p>
       <p className="mt-2 text-sm text-slate-500">Updated {g.updated}</p>
       {g.body.map((para, i) => (
         <p key={i} className="mt-4 leading-relaxed text-slate-800">{para}</p>

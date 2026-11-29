@@ -124,6 +124,11 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-6">
+        <h2 className="text-2xl font-bold">Made by Ahsan Ali</h2>
+        <p className="mt-2 text-slate-700">I built PakCompress in Lahore after seeing friends struggle with photo sizes on job forms, so I made a tool that keeps it simple and free. You can see more of my work at <a href="https://ahsanali.cc" className="font-semibold text-pak hover:underline">ahsanali.cc</a>.</p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-6">
         <h2 className="text-2xl font-bold">Questions</h2>
         <div className="mt-4 space-y-3">
           <details className="rounded-xl border p-4"><summary className="font-semibold">Is my photo uploaded?</summary><p className="mt-2 text-sm text-slate-600">No. All work runs in your browser. Close the tab and the file is gone.</p></details>

@@ -16,11 +16,14 @@ const SESSION_KEY = "pakcompress-turnstile-ok";
 // Bot protection for the home page tool, Cloudflare Turnstile in managed mode.
 // The server route decides whether protection is on. When the keys are not
 // set yet, the tool opens as normal. A passed check is remembered for the
-// browser session, so people are not challenged again and again.
+// browser session, so people are not challenged again and again. On a failed
+// check the widget stays on screen and resets, it never just disappears.
 export function TurnstileGate({ children }: { children: React.ReactNode }) {
-  const [state, setState] = useState<"checking" | "open" | "challenge" | "failed">("checking");
+  const [state, setState] = useState<"checking" | "open" | "challenge">("checking");
   const [siteKey, setSiteKey] = useState("");
+  const [error, setError] = useState("");
   const widgetRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string>("");
   const renderedRef = useRef(false);
 
   useEffect(() => {
@@ -50,12 +53,20 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (state !== "challenge" || !siteKey || renderedRef.current) return;
+    const fail = () => {
+      setError("The check did not pass. Please try again.");
+      if (window.turnstile && widgetIdRef.current) {
+        window.turnstile.reset(widgetIdRef.current);
+      }
+    };
     const renderWidget = () => {
       if (!widgetRef.current || !window.turnstile || renderedRef.current) return;
       renderedRef.current = true;
-      window.turnstile.render(widgetRef.current, {
+      widgetIdRef.current = window.turnstile.render(widgetRef.current, {
         sitekey: siteKey,
         theme: "light",
+        retry: "auto",
+        "refresh-expired": "auto",
         callback: (token: string) => {
           fetch("/api/turnstile", {
             method: "POST",
@@ -68,19 +79,13 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
                 window.sessionStorage.setItem(SESSION_KEY, "1");
                 setState("open");
               } else {
-                renderedRef.current = false;
-                setState("failed");
+                fail();
               }
             })
-            .catch(() => {
-              renderedRef.current = false;
-              setState("failed");
-            });
+            .catch(fail);
         },
-        "error-callback": () => {
-          renderedRef.current = false;
-          setState("failed");
-        }
+        "error-callback": fail,
+        "expired-callback": fail
       });
     };
     if (window.turnstile) {
@@ -91,7 +96,7 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
     script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
     script.async = true;
     script.onload = renderWidget;
-    script.onerror = () => setState("failed");
+    script.onerror = fail;
     document.head.appendChild(script);
   }, [state, siteKey]);
 
@@ -106,21 +111,11 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
         This keeps bots off the free tool. Your photo still never leaves your browser.
       </p>
       {state === "checking" && <p className="mt-4 text-sm text-slate-500">Loading the check.</p>}
-      {state === "challenge" && <div ref={widgetRef} className="mt-4 flex justify-center" />}
-      {state === "failed" && (
-        <div className="mt-4">
-          <p className="text-sm text-red-700">The check did not pass. Please try again.</p>
-          <button
-            type="button"
-            className="mt-3 rounded-lg bg-pak px-4 py-2 font-semibold text-white"
-            onClick={() => {
-              renderedRef.current = false;
-              setState("challenge");
-            }}
-          >
-            Try again
-          </button>
-        </div>
+      {state === "challenge" && (
+        <>
+          <div ref={widgetRef} className="mt-4 flex justify-center" />
+          {error && <p className="mt-3 text-sm text-red-700">{error}</p>}
+        </>
       )}
     </div>
   );

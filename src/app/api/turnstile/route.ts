@@ -38,10 +38,8 @@ export async function POST(request: Request) {
   const form = new FormData();
   form.append("secret", secretKey);
   form.append("response", token);
-  const forwardedFor = request.headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    form.append("remoteip", forwardedFor.split(",")[0].trim());
-  }
+  // No remoteip: behind the Cloudflare tunnel the forwarded address can
+  // mismatch the visitor address Turnstile saw, and the field is optional.
   try {
     const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
       method: "POST",
@@ -51,6 +49,7 @@ export async function POST(request: Request) {
     if (data?.success) {
       return NextResponse.json({ ok: true });
     }
+    console.warn("Turnstile siteverify rejected:", JSON.stringify(data?.["error-codes"] || []));
     return NextResponse.json({ ok: false, error: "Verification failed. Please try again." }, { status: 403 });
   } catch (err) {
     console.warn("Turnstile siteverify request failed.", err);

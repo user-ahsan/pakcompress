@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
 
 declare global {
   interface Window {
@@ -19,6 +20,7 @@ const SESSION_KEY = "pakcompress-turnstile-ok";
 // browser session, so people are not challenged again and again. On a failed
 // check the widget stays on screen and resets, it never just disappears.
 export function TurnstileGate({ children }: { children: React.ReactNode }) {
+  const { t } = useLanguage();
   const [state, setState] = useState<"checking" | "open" | "challenge">("checking");
   const [siteKey, setSiteKey] = useState("");
   const [error, setError] = useState("");
@@ -54,7 +56,7 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (state !== "challenge" || !siteKey || renderedRef.current) return;
     const fail = () => {
-      setError("The check did not pass. Please try again.");
+      setError(t("checkFailed"));
       if (window.turnstile && widgetIdRef.current) {
         window.turnstile.reset(widgetIdRef.current);
       }
@@ -98,7 +100,7 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
     script.onload = renderWidget;
     script.onerror = fail;
     document.head.appendChild(script);
-  }, [state, siteKey]);
+  }, [state, siteKey, t]);
 
   if (state === "open") {
     return <>{children}</>;
@@ -106,11 +108,11 @@ export function TurnstileGate({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm">
-      <p className="font-bold text-slate-800">One quick check before you start</p>
+      <p className="font-bold text-slate-800">{t("checkTitle")}</p>
       <p className="mt-1 text-sm text-slate-600">
-        This keeps bots off the free tool. Your photo still never leaves your browser.
+        {t("checkText")}
       </p>
-      {state === "checking" && <p className="mt-4 text-sm text-slate-500">Loading the check.</p>}
+      {state === "checking" && <p className="mt-4 text-sm text-slate-500">{t("loadingCheck")}</p>}
       {state === "challenge" && (
         <>
           <div ref={widgetRef} className="mt-4 flex justify-center" />

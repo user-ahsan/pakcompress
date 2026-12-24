@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
+import { T, PortalNote } from "@/components/Translated";
 export const metadata: Metadata = {
   title: "BISE Karachi photo size - 50 KB limit (typical) | PakCompress",
   description: "Board of Intermediate and Secondary Education Karachi forms often ask for a photo under 50 KB. Compress your photo to 50 KB in your browser, free, no upload. Always check the official advertisement.",
@@ -9,13 +10,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-bold">BISE Karachi photo size</h1>
-      <p className="mt-3 text-lg text-slate-700">Board of Intermediate and Secondary Education Karachi. Typical photo limit: under 50 KB. Typical signature limit: under 20 KB. Typical PDF limit: under 200 KB.</p>
-      <p className="mt-2 text-slate-700">BISE Karachi exam forms often ask for a photo under 50 KB.</p>
-      <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Always check the official advertisement, because requirements change from one post to the next. The limits on this page are typical limits, not official rules.</p>
+      <h1 className="text-3xl font-bold"><T k="portalPhotoSize" vars={{ portal: "BISE Karachi" }} /></h1>
+      <p className="mt-3 text-lg text-slate-700"><T k="portalLimitsLine" vars={{ fullName: "Board of Intermediate and Secondary Education Karachi", photo: 50, signature: 20, pdf: 200 }} /></p>
+      <p className="mt-2 text-slate-700"><PortalNote slug="bise-karachi" /></p>
+      <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><T k="alwaysCheckAd" /></p>
       <div className="mt-6"><Compressor defaultTarget={50} /></div>
-      <h2 className="mt-8 text-xl font-bold">Photo size for BISE Karachi</h2>
-      <p className="mt-2 text-slate-700">Use 200 by 250 px for a passport size photo when the form asks for that size. Compress the photo to 50 KB with the tool above, then download it and check the size on your phone before you upload it.</p>
+      <h2 className="mt-8 text-xl font-bold"><T k="photoSizeForPortal" vars={{ portal: "BISE Karachi" }} /></h2>
+      <p className="mt-2 text-slate-700"><T k="portalUsePx" vars={{ width: 200, height: 250, kb: 50 }} /></p>
       <RelatedLinks title="Related guides and tools" links={[
         { label: "BISE Karachi photo size: how to resize a photo for BISE Karachi forms", href: "/guides/bise-karachi-photo-size-guide" },
         { label: "How to resize a photo to 200 by 250 pixels", href: "/guides/resize-photo-to-200x250-pixels" },

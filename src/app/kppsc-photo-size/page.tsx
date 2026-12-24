@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RelatedLinks from "@/components/RelatedLinks";
 import { Compressor } from "@/components/Compressor";
+import { T, PortalNote } from "@/components/Translated";
 export const metadata: Metadata = {
   title: "KPPSC photo size - 50 KB limit (typical) | PakCompress",
   description: "Khyber Pakhtunkhwa Public Service Commission forms often ask for a photo under 50 KB. Compress your photo to 50 KB in your browser, free, no upload. Always check the official advertisement.",
@@ -9,13 +10,13 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-bold">KPPSC photo size</h1>
-      <p className="mt-3 text-lg text-slate-700">Khyber Pakhtunkhwa Public Service Commission. Typical photo limit: under 50 KB. Typical signature limit: under 20 KB. Typical PDF limit: under 200 KB.</p>
-      <p className="mt-2 text-slate-700">KPPSC forms often ask for a photo under 50 KB.</p>
-      <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Always check the official advertisement, because requirements change from one post to the next. The limits on this page are typical limits, not official rules.</p>
+      <h1 className="text-3xl font-bold"><T k="portalPhotoSize" vars={{ portal: "KPPSC" }} /></h1>
+      <p className="mt-3 text-lg text-slate-700"><T k="portalLimitsLine" vars={{ fullName: "Khyber Pakhtunkhwa Public Service Commission", photo: 50, signature: 20, pdf: 200 }} /></p>
+      <p className="mt-2 text-slate-700"><PortalNote slug="kppsc" /></p>
+      <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900"><T k="alwaysCheckAd" /></p>
       <div className="mt-6"><Compressor defaultTarget={50} /></div>
-      <h2 className="mt-8 text-xl font-bold">Photo size for KPPSC</h2>
-      <p className="mt-2 text-slate-700">Use 413 by 531 px for a passport size photo when the form asks for that size. Compress the photo to 50 KB with the tool above, then download it and check the size on your phone before you upload it.</p>
+      <h2 className="mt-8 text-xl font-bold"><T k="photoSizeForPortal" vars={{ portal: "KPPSC" }} /></h2>
+      <p className="mt-2 text-slate-700"><T k="portalUsePx" vars={{ width: 413, height: 531, kb: 50 }} /></p>
       <RelatedLinks title="Related guides and tools" links={[
         { label: "KPPSC photo size: how to resize a photo for KPPSC forms", href: "/guides/kppsc-photo-size-guide" },
         { label: "How to compress a photo to 50 KB for FPSC", href: "/guides/compress-photo-to-50kb-for-fpsc" },

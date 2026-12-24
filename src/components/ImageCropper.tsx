@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RotateCw, ZoomIn, ZoomOut, Check, X, Eye } from "lucide-react";
 import { Button } from "./ui/button";
+import { useLanguage } from "@/context/LanguageContext";
 
 export type AspectRatioType = "1:1" | "35:45" | "4:3" | "free";
 
@@ -27,6 +28,7 @@ export function ImageCropper({
   onCropComplete,
   onCancel
 }: ImageCropperProps) {
+  const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const previewCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -326,16 +328,16 @@ export function ImageCropper({
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
         <div>
           <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-pak">
-            Profile Photo Adjuster
+            {t("profileAdjuster")}
           </span>
           <h3 className="mt-1 font-display text-base font-bold text-ink sm:text-lg">
-            Position and crop your photo
+            {t("positionCrop")}
           </h3>
         </div>
         <div className="flex items-center gap-2">
           <Button type="button" variant="outline" size="md" onClick={rotate} className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
             <RotateCw className="h-3.5 w-3.5" />
-            Rotate 90°
+            {t("rotate90")}
           </Button>
           <Button
             type="button"
@@ -348,14 +350,14 @@ export function ImageCropper({
             }}
             className="text-xs cursor-pointer"
           >
-            Reset
+            {t("reset")}
           </Button>
         </div>
       </div>
 
       {/* Preset Aspect Ratio Pills */}
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
-        <span className="text-xs font-semibold text-slate-700 mr-1">Aspect Ratio:</span>
+        <span className="text-xs font-semibold text-slate-700 mr-1">{t("aspectRatio")}</span>
         <button
           type="button"
           onClick={() => handleRatioChange("1:1")}
@@ -365,7 +367,7 @@ export function ImageCropper({
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }`}
         >
-          1:1 Square (CNIC / Portals)
+          {t("squareCnic")}
         </button>
         <button
           type="button"
@@ -376,7 +378,7 @@ export function ImageCropper({
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }`}
         >
-          35:45 Passport Size
+          {t("passportSizeRatio")}
         </button>
         <button
           type="button"
@@ -387,7 +389,7 @@ export function ImageCropper({
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }`}
         >
-          Freeform Crop
+          {t("freeformCrop")}
         </button>
       </div>
 
@@ -405,7 +407,7 @@ export function ImageCropper({
             <img
               ref={imgRef}
               src={imageSrc}
-              alt="Original to crop"
+              alt={t("originalToCropAlt")}
               onLoad={updateLivePreview}
               style={{
                 transform: `rotate(${rotation}deg) scale(${zoom})`,
@@ -440,7 +442,7 @@ export function ImageCropper({
                 {showPassportGuide && (
                   <div className="absolute inset-x-[15%] inset-y-[10%] rounded-[50%] border-2 border-dashed border-amber-300 pointer-events-none">
                     <span className="absolute -top-5 left-1/2 -translate-x-1/2 rounded bg-amber-500/95 px-1.5 py-0.5 text-[10px] font-bold text-white shadow-xs">
-                      Face Position
+                      {t("facePosition")}
                     </span>
                   </div>
                 )}
@@ -469,7 +471,7 @@ export function ImageCropper({
           {/* Zoom Slider Control */}
           <div className="mt-3 flex items-center justify-center gap-3 rounded-xl bg-slate-50 px-4 py-2 border border-slate-200">
             <ZoomOut className="h-4 w-4 text-slate-500" />
-            <span className="text-xs font-semibold text-slate-600">Zoom:</span>
+            <span className="text-xs font-semibold text-slate-600">{t("zoom")}</span>
             <input
               type="range"
               min="1"
@@ -479,7 +481,7 @@ export function ImageCropper({
               onChange={(e) => {
                 setZoom(parseFloat(e.target.value));
               }}
-              aria-label="Image zoom"
+              aria-label={t("imageZoom")}
               className="h-1.5 w-44 max-w-full accent-pak cursor-pointer rounded-lg bg-slate-300"
             />
             <ZoomIn className="h-4 w-4 text-slate-500" />
@@ -492,10 +494,10 @@ export function ImageCropper({
           <div className="w-full text-center">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-pak">
               <Eye className="h-3.5 w-3.5" />
-              <span>Live Zoomed Preview</span>
+              <span>{t("livePreview")}</span>
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
-              When you turn the crop smaller, the preview zooms in on your face automatically.
+              {t("livePreviewText")}
             </p>
           </div>
 
@@ -511,28 +513,28 @@ export function ImageCropper({
 
           <div className="w-full text-center">
             <span className="inline-block rounded-md bg-white px-2.5 py-1 text-xs font-bold text-ink border border-slate-200 shadow-2xs">
-              {ratio === "35:45" ? "35 by 45 mm (Passport)" : ratio === "1:1" ? "1:1 Square (Portal)" : "Custom Crop"}
+              {ratio === "35:45" ? t("passportRatioLabel") : ratio === "1:1" ? t("squarePortalLabel") : t("customCrop")}
             </span>
             <p className="mt-1 text-[10px] text-slate-500">
-              This is the exact output that will be compressed.
+              {t("exactOutputText")}
             </p>
           </div>
         </div>
       </div>
 
       <p className="mt-2 text-center text-xs text-slate-500">
-        Drag the frame over your face. Drag corner circles smaller to zoom in closer. Works with mouse or finger touch.
+        {t("dragFrameText")}
       </p>
 
       {/* Action Buttons */}
       <div className="mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-3">
         <Button type="button" variant="outline" size="md" onClick={onCancel} className="inline-flex items-center gap-1.5 text-xs sm:text-sm cursor-pointer">
           <X className="h-4 w-4" />
-          Cancel
+          {t("cancel")}
         </Button>
         <Button type="button" size="md" onClick={applyCrop} className="inline-flex items-center gap-1.5 text-xs sm:text-sm cursor-pointer">
           <Check className="h-4 w-4" />
-          Apply Crop
+          {t("applyCrop")}
         </Button>
       </div>
     </div>

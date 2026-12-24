@@ -21,12 +21,12 @@ export function Header() {
           {/* 5-Language Selector Bar */}
           <div
             role="group"
-            aria-label="Language selector"
+            aria-label={t("languageSelector")}
             className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1 shadow-inner"
           >
             {/* Globe Icon - Highlighted in green, especially for English */}
             <div
-              title="Language selection"
+              title={t("languageSelection")}
               className={`flex h-7 w-7 items-center justify-center rounded-lg transition mr-1 ${
                 lang === "en"
                   ? "bg-emerald-100 text-pak ring-1 ring-pak/40"
@@ -60,7 +60,7 @@ export function Header() {
           </div>
 
           {/* Navigation Links */}
-          <nav aria-label="Main" className="flex items-center gap-2 sm:gap-3 text-sm font-medium">
+          <nav aria-label={t("mainNav")} className="flex items-center gap-2 sm:gap-3 text-sm font-medium">
             <Link href="/guides" className="hidden lg:inline text-slate-700 hover:text-pak font-semibold transition">
               {t("guides")}
             </Link>

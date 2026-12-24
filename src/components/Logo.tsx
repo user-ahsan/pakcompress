@@ -1,10 +1,14 @@
+"use client";
+import { useLanguage } from "@/context/LanguageContext";
+
 export function Logo({ className = "h-9 w-9" }: { className?: string }) {
+  const { t } = useLanguage();
   return (
     <svg
       viewBox="0 0 64 64"
       className={className}
       role="img"
-      aria-label="PakCompress logo"
+      aria-label={t("logoAlt")}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>

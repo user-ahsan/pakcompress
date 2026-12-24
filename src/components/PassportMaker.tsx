@@ -10,7 +10,7 @@ import { ImageCropper } from "./ImageCropper";
 import { Button } from "./ui/button";
 
 export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean }) {
-  const { t } = useLanguage();
+  const { t, te } = useLanguage();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -74,13 +74,13 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
   };
 
   const run = async () => {
-    if (!file) { setError("Please choose a photo first."); return; }
+    if (!file) { setError(t("choosePhotoFirst")); return; }
     setBusy(true);
     try {
       const b = await makePassportPhoto(file);
       setPhoto(b);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Passport photo failed.");
+      setError(e instanceof Error ? te(e.message) : t("passportFailed"));
     } finally { setBusy(false); }
   };
 
@@ -91,7 +91,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
       const b = await makePassportSheet(file);
       downloadBlob(b, "passport-sheet-a4.jpg");
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Print sheet failed.");
+      setError(e instanceof Error ? te(e.message) : t("printSheetFailed"));
     } finally { setBusy(false); }
   };
 
@@ -100,8 +100,8 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
     : "rounded-2xl bg-white p-4 shadow-sm border border-slate-200 sm:p-6";
 
   return (
-    <section aria-label="Passport photo maker" className={containerClasses}>
-      <p className="mb-4 text-sm text-slate-600">Standard 35 by 45 mm photo crop on a clean white background for NADRA, Pakistani passport, and international visas.</p>
+    <section aria-label={t("passportMakerAria")} className={containerClasses}>
+      <p className="mb-4 text-sm text-slate-600">{t("passportIntro")}</p>
 
       {!file && (
         <Dropzone
@@ -120,7 +120,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
             <p className="truncate font-semibold text-ink">{file.name}</p>
             <p className="text-xs text-slate-500">
               {formatKB(file.size)}
-              {dimensions && ` • ${dimensions.width} by ${dimensions.height} px`}
+              {dimensions && ` • ${t("dimensionsPx", { width: dimensions.width, height: dimensions.height })}`}
             </p>
           </div>
           <button
@@ -133,7 +133,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
             }}
             className="text-xs font-bold text-slate-500 hover:text-red-700 underline cursor-pointer"
           >
-            Change photo
+            {t("changePhoto")}
           </button>
         </div>
       )}
@@ -143,7 +143,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
         <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-900">
           <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
           <p>
-            <span className="font-bold">Non-passport photo ratio detected:</span> Passports require a 35 by 45 mm frame. Align the face inside the guide box and click <strong>Apply Crop</strong>.
+            <span className="font-bold">{t("nonPassportTitle")}</span> {t("nonPassportText")}
           </p>
         </div>
       )}
@@ -166,7 +166,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
         <div className="mt-2 mb-4 flex flex-col items-center">
           <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xs max-h-72">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview} alt="Passport preview" className="max-h-72 w-auto object-contain" />
+            <img src={preview} alt={t("passportPreviewAlt")} className="max-h-72 w-auto object-contain" />
           </div>
 
           {/* Large prominent crop button */}
@@ -176,21 +176,21 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
             className="mt-3.5 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-6 py-3 text-sm font-bold text-pak border-2 border-pak hover:bg-pak hover:text-white transition shadow-xs cursor-pointer w-full sm:w-auto"
           >
             <Crop className="h-5 w-5 stroke-[2.2]" />
-            <span>Crop & Adjust to 35 by 45 mm (Passport Size)</span>
+            <span>{t("cropAdjustPassport")}</span>
           </button>
         </div>
       )}
 
       <div className="mt-5 flex flex-wrap gap-3">
         <Button size="lg" onClick={run} disabled={!file || busy} className="w-full sm:w-auto cursor-pointer">
-          {busy ? "Processing photo..." : t("makePassportBtn")}
+          {busy ? t("processingPhoto") : t("makePassportBtn")}
         </Button>
         <Button variant="outline" size="lg" onClick={sheet} disabled={!file || busy} className="w-full sm:w-auto inline-flex items-center cursor-pointer">
-          Download A4 sheet (8 photos), free
+          {t("downloadA4Sheet")}
         </Button>
       </div>
 
-      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{te(error)}</p>}
       {photo && (
         <Button className="mt-4 inline-flex items-center gap-2 cursor-pointer" onClick={() => downloadBlob(photo, "passport-35x45.jpg")}>
           <Download className="w-4 h-4" />

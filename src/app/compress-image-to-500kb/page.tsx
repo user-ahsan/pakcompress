@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RelatedLinks from "@/components/RelatedLinks";
+import { T } from "@/components/Translated";
 import { Compressor } from "@/components/Compressor";
 export const metadata: Metadata = {
   title: "Compress image to 500KB online free - no upload | PakCompress",
@@ -9,12 +10,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-bold">Compress image to 500 KB online free</h1>
-      <p className="mt-3 text-slate-700">Drop your photo, pick 500 KB, and download the result. Your file never leaves your browser. Use this size when a form in Pakistan asks for a photo under 500 KB.</p>
+      <h1 className="text-3xl font-bold"><T k="compressImageOnlineFree" vars={{ size: 500 }} /></h1>
+      <p className="mt-3 text-slate-700"><T k="imageSizeIntro" vars={{ size: 500 }} /></p>
       <div className="mt-6"><Compressor defaultTarget={500} /></div>
-      <h2 className="mt-8 text-xl font-bold">How to compress to 500 KB</h2>
-      <p className="mt-2 text-slate-700">Drop the photo in the box above. The tool tries full size first, then steps the pixel size down if needed. It keeps the highest quality that fits under 500 KB. Download the file and check the size on your phone before you upload it to the form.</p>
-      <p className="mt-3 text-sm text-slate-500">Always check the official advertisement for the form you want. Requirements change.</p>
+      <h2 className="mt-8 text-xl font-bold"><T k="howCompressTo" vars={{ size: 500 }} /></h2>
+      <p className="mt-2 text-slate-700"><T k="imageSizeHowText" vars={{ size: 500 }} /></p>
+      <p className="mt-3 text-sm text-slate-500"><T k="alwaysCheckShort" /></p>
       <RelatedLinks title="Related guides and tools" links={[
         { label: "How to compress an image to 500 KB", href: "/guides/compress-image-to-500kb" },
         { label: "LUMS photo size: how to resize a photo for LUMS admission forms", href: "/guides/lums-photo-size-guide" },

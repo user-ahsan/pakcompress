@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import RelatedLinks from "@/components/RelatedLinks";
+import { T } from "@/components/Translated";
 import { PdfCompressor } from "@/components/PdfCompressor";
 export const metadata: Metadata = {
   title: "Compress PDF to 20KB online free - no upload | PakCompress",
@@ -9,10 +10,10 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="text-3xl font-bold">Compress PDF to 20 KB online free</h1>
-      <p className="mt-3 text-slate-700">Drop your PDF and pick 20 KB. The tool strips metadata and cleans unused data in your browser. If the PDF is text-only and cannot reach 20 KB, the tool will say so plainly.</p>
+      <h1 className="text-3xl font-bold"><T k="compressPdfOnlineFree" vars={{ size: 20 }} /></h1>
+      <p className="mt-3 text-slate-700"><T k="pdfSizeIntro" vars={{ size: 20 }} /></p>
       <div className="mt-6"><PdfCompressor defaultTarget={20} /></div>
-      <p className="mt-6 text-sm text-slate-500">Always check the official form page. Some forms allow a larger PDF than the photo limit on the same page.</p>
+      <p className="mt-6 text-sm text-slate-500"><T k="alwaysCheckFormPage" /></p>
       <RelatedLinks title="Related guides and tools" links={[
         { label: "How to compress a PDF to 100 KB", href: "/guides/compress-pdf-to-100kb" },
         { label: "How to compress a PDF to 200 KB", href: "/guides/compress-pdf-to-200kb" },

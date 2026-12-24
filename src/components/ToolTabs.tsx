@@ -17,7 +17,7 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
       {/* Unified Tab Bar Header - Directly integrated with the card container */}
       <div
         role="tablist"
-        aria-label="Tool selection menu"
+        aria-label={t("toolSelectionMenu")}
         className="grid grid-cols-1 divide-y divide-slate-200 border-b border-slate-200 sm:grid-cols-3 sm:divide-x sm:divide-y-0 bg-slate-50"
       >
         {/* Tab 1: Photo Compressor */}
@@ -108,14 +108,14 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
           <div role="tabpanel" id="panel-photo" aria-labelledby="tab-photo">
             <Compressor defaultTarget={100} isTabContent={true} />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-3 text-xs text-slate-600">
-              <span>Need to compress a document instead?</span>
+              <span>{t("needDocument")}</span>
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab("pdf")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to PDF Compressor
+                  {t("switchPdf")}
                 </button>
                 <span>•</span>
                 <button
@@ -123,7 +123,7 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
                   onClick={() => setActiveTab("passport")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to Passport Photo
+                  {t("switchPassport")}
                 </button>
               </div>
             </div>
@@ -134,14 +134,14 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
           <div role="tabpanel" id="panel-pdf" aria-labelledby="tab-pdf">
             <PdfCompressor defaultTarget={200} isTabContent={true} />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-3 text-xs text-slate-600">
-              <span>Need to compress a photo or signature instead?</span>
+              <span>{t("needPhotoSignature")}</span>
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab("photo")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to Photo Compressor
+                  {t("switchPhoto")}
                 </button>
                 <span>•</span>
                 <button
@@ -149,7 +149,7 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
                   onClick={() => setActiveTab("passport")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to Passport Photo
+                  {t("switchPassport")}
                 </button>
               </div>
             </div>
@@ -160,14 +160,14 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
           <div role="tabpanel" id="panel-passport" aria-labelledby="tab-passport">
             <PassportMaker isTabContent={true} />
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-3 text-xs text-slate-600">
-              <span>Need to compress an existing photo or document?</span>
+              <span>{t("needExisting")}</span>
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab("photo")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to Photo Compressor
+                  {t("switchPhoto")}
                 </button>
                 <span>•</span>
                 <button
@@ -175,7 +175,7 @@ export function ToolTabs({ defaultMode = "photo" }: { defaultMode?: ToolMode }) 
                   onClick={() => setActiveTab("pdf")}
                   className="font-semibold text-pak underline hover:text-pak-dark cursor-pointer"
                 >
-                  Switch to PDF Compressor
+                  {t("switchPdf")}
                 </button>
               </div>
             </div>

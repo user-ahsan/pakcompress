@@ -33,7 +33,7 @@ export function Compressor({
   defaultTarget?: number;
   isTabContent?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, te } = useLanguage();
   const [target, setTarget] = useState(defaultTarget);
   const [format, setFormat] = useState<ImageFormat>("jpeg");
   const [file, setFile] = useState<File | null>(null);
@@ -106,15 +106,15 @@ export function Compressor({
   };
 
   const run = async () => {
-    if (!file) { setError("Please choose a photo first."); return; }
+    if (!file) { setError(t("choosePhotoFirst")); return; }
     setBusy(true);
     setError(null);
     try {
       const r = await compressImageToTarget(file, target, format);
       setResult(r);
-      if (r.sizeKB > target) setError(`Best result is ${r.sizeKB.toFixed(1)} KB, still over ${target} KB. Try a tighter crop or a smaller source photo.`);
+      if (r.sizeKB > target) setError(t("bestResultOver", { size: r.sizeKB.toFixed(1), target }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Compression failed. Try a JPG or PNG file.");
+      setError(e instanceof Error ? te(e.message) : t("compressionFailedTry"));
     } finally {
       setBusy(false);
     }
@@ -134,11 +134,11 @@ export function Compressor({
     setBatchFiles(valid);
     // Show validation errors right away; successful files wait for "Compress all".
     setBatchResults(errors);
-    setBatchError(all.length > 10 ? `Only the first 10 files were kept (${all.length} selected).` : null);
+    setBatchError(all.length > 10 ? t("onlyFirst10", { count: all.length }) : null);
   }, []);
 
   const runBatch = async () => {
-    if (batchFiles.length === 0) { setBatchError("Choose up to 10 photos first."); return; }
+    if (batchFiles.length === 0) { setBatchError(t("chooseUpTo10First")); return; }
     setBatchBusy(true);
     setBatchError(null);
     const ext = format === "webp" ? "webp" : "jpg";
@@ -156,7 +156,7 @@ export function Compressor({
           filename: `compressed-${target}kb-${base}.${ext}`
         });
       } catch (e) {
-        out.push({ name: f.name, error: e instanceof Error ? e.message : "Compression failed." });
+        out.push({ name: f.name, error: e instanceof Error ? te(e.message) : t("compressionFailed") });
       }
     }
     setBatchResults(out);
@@ -174,7 +174,7 @@ export function Compressor({
     : "rounded-2xl bg-white p-4 shadow-sm border border-slate-200 sm:p-6";
 
   return (
-    <section aria-label="Photo compressor" className={containerClasses}>
+    <section aria-label={t("photoCompressorAria")} className={containerClasses}>
       {!file && (
         <Dropzone
           accept="image/jpeg,image/png,image/webp,image/gif"
@@ -192,7 +192,7 @@ export function Compressor({
             <p className="truncate font-semibold text-ink">{file.name}</p>
             <p className="text-xs text-slate-500">
               {formatKB(file.size)}
-              {dimensions && ` • ${dimensions.width} by ${dimensions.height} px`}
+              {dimensions && ` • ${t("dimensionsPx", { width: dimensions.width, height: dimensions.height })}`}
             </p>
           </div>
           <button
@@ -205,7 +205,7 @@ export function Compressor({
             }}
             className="text-xs font-bold text-slate-500 hover:text-red-700 underline cursor-pointer"
           >
-            Change photo
+            {t("changePhoto")}
           </button>
         </div>
       )}
@@ -215,7 +215,7 @@ export function Compressor({
         <div className="mb-4 flex items-start gap-2.5 rounded-xl bg-amber-50 p-3 border border-amber-200 text-xs text-amber-900">
           <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
           <p>
-            <span className="font-bold">Non-standard photo detected:</span> Pakistan forms (CNIC, FPSC, PPSC) require a square 1:1 or passport ratio. Position the frame below and click <strong>Apply Crop</strong>.
+            <span className="font-bold">{t("nonStandardTitle")}</span> {t("nonStandardText")}
           </p>
         </div>
       )}
@@ -237,7 +237,7 @@ export function Compressor({
         <div className="mt-2 mb-4 flex flex-col items-center">
           <div className="relative overflow-hidden rounded-xl border border-slate-200 bg-slate-50 shadow-xs max-h-72">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={preview} alt="Your photo preview" className="max-h-72 w-auto object-contain" />
+            <img src={preview} alt={t("photoPreviewAlt")} className="max-h-72 w-auto object-contain" />
           </div>
 
           {/* Large prominent Crop button as requested */}
@@ -247,7 +247,7 @@ export function Compressor({
             className="mt-3.5 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-50 px-6 py-3 text-sm font-bold text-pak border-2 border-pak hover:bg-pak hover:text-white transition shadow-xs cursor-pointer w-full sm:w-auto"
           >
             <Crop className="h-5 w-5 stroke-[2.2]" />
-            <span>Crop & Adjust Photo (Square 1:1 / Passport)</span>
+            <span>{t("cropAdjustPhoto")}</span>
           </button>
         </div>
       )}
@@ -261,24 +261,24 @@ export function Compressor({
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <label className="text-sm font-semibold text-ink" htmlFor="fmt">{t("formatLabel")}</label>
         <select id="fmt" value={format} onChange={(e) => setFormat(e.target.value as ImageFormat)} className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-pak focus:outline-none">
-          <option value="jpeg">JPG (recommended for Pakistan forms)</option>
+          <option value="jpeg">{t("jpgRecommended")}</option>
           <option value="webp">WebP</option>
-          <option value="png">PNG (compressed as JPG for size)</option>
+          <option value="png">{t("pngCompressedJpg")}</option>
         </select>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-3">
         <Button size="lg" onClick={run} disabled={!file || busy} className="w-full sm:w-auto cursor-pointer">
-          {busy ? "Compressing..." : `${t("compressPhotoBtn")} ${target} KB`}
+          {busy ? t("compressing") : `${t("compressPhotoBtn")} ${target} KB`}
         </Button>
       </div>
 
-      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{te(error)}</p>}
 
       {result && (
         <div className="mt-5 rounded-xl bg-pak-light p-4">
-          <p className="font-semibold text-pak">Done: {result.sizeKB.toFixed(1)} KB (was {file ? formatKB(file.size) : ""})</p>
-          <p className="text-sm text-slate-700">Quality {Math.round(result.quality * 100)} percent, {result.width} by {result.height} px. GPS and EXIF data removed.</p>
+          <p className="font-semibold text-pak">{t("doneSize", { size: result.sizeKB.toFixed(1), was: file ? formatKB(file.size) : "" })}</p>
+          <p className="text-sm text-slate-700">{t("qualityLine", { quality: Math.round(result.quality * 100), width: result.width, height: result.height })}</p>
           <Button className="mt-3 inline-flex items-center gap-2 cursor-pointer" onClick={() => downloadBlob(result.blob, `compressed-${target}kb.jpg`)}>
             <Download className="w-4 h-4" />
             {t("downloadPhoto")}
@@ -290,10 +290,10 @@ export function Compressor({
 
       {/* Free batch compress: up to 10 photos, same target and format as above */}
       <div className="mt-8 border-t border-slate-200 pt-6">
-        <h3 className="font-display text-lg font-bold text-ink">Batch compress, free, up to 10 photos</h3>
-        <p className="mt-1 text-sm text-slate-600">Pick up to 10 photos. Each one is compressed to the same {target} KB target and format above, right in your browser. Nothing is uploaded.</p>
+        <h3 className="font-display text-lg font-bold text-ink">{t("batchHeading")}</h3>
+        <p className="mt-1 text-sm text-slate-600">{t("batchText", { target })}</p>
         <label className="mt-4 block">
-          <span className="sr-only">Choose up to 10 photos</span>
+          <span className="sr-only">{t("chooseUpTo10")}</span>
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp,image/gif"
@@ -310,7 +310,7 @@ export function Compressor({
           </ul>
         )}
         <Button size="lg" onClick={() => void runBatch()} disabled={batchFiles.length === 0 || batchBusy} className="mt-4 w-full sm:w-auto cursor-pointer">
-          {batchBusy ? "Compressing batch..." : `Compress all to ${target} KB`}
+          {batchBusy ? t("compressingBatch") : t("compressAllTo", { target })}
         </Button>
         {batchError && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{batchError}</p>}
         {batchResults.length > 0 && (
@@ -321,16 +321,16 @@ export function Compressor({
                   {"error" in r ? (
                     <div>
                       <p className="truncate font-semibold text-ink">{r.name}</p>
-                      <p className="text-xs text-red-700">{r.error}</p>
+                      <p className="text-xs text-red-700">{te(r.error)}</p>
                     </div>
                   ) : (
                     <>
                       <div>
                         <p className="truncate font-semibold text-ink">{r.name}</p>
-                        <p className="text-xs text-slate-500">{r.originalKB.toFixed(1)} KB → {r.sizeKB.toFixed(1)} KB • Quality {Math.round(r.quality * 100)}%</p>
+                        <p className="text-xs text-slate-500">{r.originalKB.toFixed(1)} KB → {r.sizeKB.toFixed(1)} KB • {t("qualityShort", { quality: Math.round(r.quality * 100) })}</p>
                       </div>
                       <Button variant="outline" onClick={() => downloadBlob(r.blob, r.filename)} className="inline-flex items-center gap-1.5 cursor-pointer">
-                        <Download className="w-4 h-4" /> Download
+                        <Download className="w-4 h-4" /> {t("download")}
                       </Button>
                     </>
                   )}
@@ -339,7 +339,7 @@ export function Compressor({
             </ul>
             {batchResults.some((r) => !("error" in r)) && (
               <Button onClick={() => void downloadBatchZip()} disabled={batchBusy} className="mt-3 inline-flex items-center gap-2 cursor-pointer">
-                <Download className="w-4 h-4" /> Download all as ZIP
+                <Download className="w-4 h-4" /> {t("downloadAllZip")}
               </Button>
             )}
           </div>

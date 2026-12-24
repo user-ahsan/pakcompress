@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { GUIDES } from "@/data/guides";
+import { T } from "@/components/Translated";
 
 export const metadata: Metadata = {
   title: "Guides - Photo and PDF size for Pakistan forms | PakCompress",
@@ -19,10 +20,10 @@ export default function GuidesPage() {
     <div className="mx-auto max-w-4xl px-4 py-10">
       <Link href="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition hover:text-pak">
         <ArrowLeft className="h-4 w-4" />
-        Back to home
+        <T k="backToHome" />
       </Link>
-      <h1 className="mt-4 text-3xl font-bold">Guides</h1>
-      <p className="mt-3 text-slate-700">Plain guides with real numbers for Pakistan forms. No jargon. Each guide tells you the size, the format, and the checks to run before you submit.</p>
+      <h1 className="mt-4 text-3xl font-bold"><T k="guides" /></h1>
+      <p className="mt-3 text-slate-700"><T k="guidesIntro" /></p>
       <div className="mt-6 grid gap-4">
         {GUIDES.map((g) => (
           <Link
@@ -32,7 +33,7 @@ export default function GuidesPage() {
           >
             <h2 className="font-display text-base font-bold text-ink">{g.title}</h2>
             <p className="mt-1 text-sm text-slate-600">{g.description}</p>
-            <p className="mt-2 text-xs text-slate-500">Updated {g.updated}</p>
+            <p className="mt-2 text-xs text-slate-500"><T k="updatedDate" vars={{ date: g.updated }} /></p>
           </Link>
         ))}
       </div>

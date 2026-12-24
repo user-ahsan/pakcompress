@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { UploadCloud } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export interface DropzoneProps {
   accept: string;
@@ -14,9 +15,12 @@ export function Dropzone({
   accept,
   onFile,
   label,
-  urduHelp = "Photo yahan drop karein, ya click karke file chunein. File aapke device par rehti hai, upload nahi hoti.",
-  fileLimits = "JPG, PNG, WebP up to 25 MB. Files stay on your device."
+  urduHelp,
+  fileLimits
 }: DropzoneProps) {
+  const { t } = useLanguage();
+  const help = urduHelp ?? t("dropDefaultHelp");
+  const limits = fileLimits ?? t("dropDefaultLimits");
   const inputRef = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   return (
@@ -41,8 +45,8 @@ export function Dropzone({
           <UploadCloud className="h-12 w-12 text-pak stroke-[1.75]" />
         </div>
         <p className="mt-3 font-display text-lg font-bold text-ink">{label}</p>
-        <p className="mt-1 text-sm text-slate-600">{urduHelp}</p>
-        <p className="mt-2 text-xs font-medium text-slate-500">{fileLimits}</p>
+        <p className="mt-1 text-sm text-slate-600">{help}</p>
+        <p className="mt-2 text-xs font-medium text-slate-500">{limits}</p>
       </button>
       <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={(e) => { const f = e.target.files?.[0]; if (f) onFile(f); }} />
     </div>

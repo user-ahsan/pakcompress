@@ -6,7 +6,8 @@ export interface PdfResult {
   newKB: number;
   savedKB: number;
   canReachTarget: boolean;
-  note: string;
+  noteKey: string;
+  noteVars: Record<string, string | number>;
 }
 
 // pdf-lib cannot recompress embedded JPEG images in a reliable way, so this
@@ -30,15 +31,19 @@ export async function compressPdf(file: File, targetKB?: number): Promise<PdfRes
   const newKB = blob.size / 1024;
   const savedKB = Math.max(0, originalKB - newKB);
   const canReachTarget = targetKB ? newKB <= targetKB : newKB < originalKB;
-  let note: string;
+  let noteKey: string;
+  let noteVars: Record<string, string | number> = {};
   if (targetKB && newKB <= targetKB) {
-    note = `Done. Your PDF is now ${newKB.toFixed(1)} KB, under the ${targetKB} KB target.`;
+    noteKey = "pdfDoneUnder";
+    noteVars = { size: newKB.toFixed(1), target: targetKB };
   } else if (targetKB) {
-    note = `Your PDF is now ${newKB.toFixed(1)} KB. It is a text-only or already small PDF, so it cannot be forced under ${targetKB} KB without removing pages. Try image PDF compression, or split the PDF into parts.`;
+    noteKey = "pdfCannotForce";
+    noteVars = { size: newKB.toFixed(1), target: targetKB };
   } else if (savedKB > 1) {
-    note = `Done. Saved ${savedKB.toFixed(1)} KB by cleaning metadata and unused data.`;
+    noteKey = "pdfSaved";
+    noteVars = { size: savedKB.toFixed(1) };
   } else {
-    note = "This PDF is already clean. No size was saved, so we returned a clean copy at the same size.";
+    noteKey = "pdfAlreadyClean";
   }
-  return { blob, originalKB, newKB, savedKB, canReachTarget, note };
+  return { blob, originalKB, newKB, savedKB, canReachTarget, noteKey, noteVars };
 }

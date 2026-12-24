@@ -18,7 +18,7 @@ export function PdfCompressor({
   defaultTarget?: number;
   isTabContent?: boolean;
 }) {
-  const { t } = useLanguage();
+  const { t, te } = useLanguage();
   const [target, setTarget] = useState(defaultTarget);
   const [file, setFile] = useState<File | null>(null);
   const [busy, setBusy] = useState(false);
@@ -69,14 +69,14 @@ export function PdfCompressor({
   };
 
   const run = async () => {
-    if (!file) { setError("Please choose a PDF first."); return; }
+    if (!file) { setError(t("choosePdfFirst")); return; }
     setBusy(true);
     try {
       const r = await compressPdf(file, target);
       setBlob(r.blob);
-      setNote(r.note);
+      setNote(t(r.noteKey, r.noteVars));
     } catch (e) {
-      setError(e instanceof Error ? e.message : "PDF compression failed.");
+      setError(e instanceof Error ? te(e.message) : t("pdfCompressionFailed"));
     } finally { setBusy(false); }
   };
 
@@ -85,7 +85,7 @@ export function PdfCompressor({
     : "rounded-2xl bg-white p-4 shadow-sm border border-slate-200 sm:p-6";
 
   return (
-    <section aria-label="PDF compressor" className={containerClasses}>
+    <section aria-label={t("pdfCompressorAria")} className={containerClasses}>
       {!cropTargetImage && (
         <Dropzone
           accept="application/pdf"
@@ -98,7 +98,7 @@ export function PdfCompressor({
 
       {file && (
         <div className="mt-3 flex items-center justify-between rounded-lg bg-slate-50 p-2.5 text-sm text-slate-700">
-          <span className="truncate font-medium">Selected PDF: {file.name}</span>
+          <span className="truncate font-medium">{t("selectedPdf", { name: file.name })}</span>
           <span className="font-bold text-pak">{formatKB(file.size)}</span>
         </div>
       )}
@@ -106,7 +106,7 @@ export function PdfCompressor({
       {/* Embedded PDF Picture Detection Section */}
       {detecting && (
         <div className="mt-3 rounded-lg bg-slate-100 p-3 text-xs text-slate-600">
-          Scanning PDF for photos and scanned pictures...
+          {t("scanningPdf")}
         </div>
       )}
 
@@ -115,9 +115,9 @@ export function PdfCompressor({
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold text-pak flex items-center gap-1.5">
               <Camera className="w-3.5 h-3.5" />
-              {detectedImages.length} picture{detectedImages.length > 1 ? "s" : ""} detected in this PDF
+              {t(detectedImages.length > 1 ? "picturesDetectedMany" : "picturesDetectedOne", { count: detectedImages.length })}
             </span>
-            <span className="text-[11px] text-slate-500">Extract or crop below</span>
+            <span className="text-[11px] text-slate-500">{t("extractCropBelow")}</span>
           </div>
 
           <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -137,7 +137,7 @@ export function PdfCompressor({
                   className="mt-1.5 w-full inline-flex items-center justify-center gap-1 rounded bg-pak py-1 text-center text-[11px] font-bold text-white hover:bg-pak-dark transition"
                 >
                   <Crop className="w-3 h-3" />
-                  Crop picture
+                  {t("cropPicture")}
                 </button>
               </div>
             ))}
@@ -149,7 +149,7 @@ export function PdfCompressor({
       {cropTargetImage && (
         <div className="mt-4">
           <div className="mb-2 text-xs font-semibold text-pak">
-            Cropping picture extracted from PDF: {cropTargetImage.name}
+            {t("croppingPicture", { name: cropTargetImage.name })}
           </div>
           <ImageCropper
             imageSrc={cropTargetImage.dataUrl}
@@ -163,17 +163,17 @@ export function PdfCompressor({
       {/* Cropped Picture Download Result */}
       {croppedResult && !cropTargetImage && (
         <div className="mt-4 rounded-xl bg-pak-light p-3.5">
-          <p className="text-xs font-bold text-pak">Photo cropped from PDF successfully</p>
+          <p className="text-xs font-bold text-pak">{t("croppedFromPdfSuccess")}</p>
           <div className="mt-2 flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={croppedResult.url} alt="Cropped result" className="h-16 w-16 rounded border object-contain bg-white" />
+            <img src={croppedResult.url} alt={t("croppedResultAlt")} className="h-16 w-16 rounded border object-contain bg-white" />
             <Button
               size="md"
               className="inline-flex items-center gap-2"
               onClick={() => downloadBlob(croppedResult.blob, "cropped-from-pdf.jpg")}
             >
               <Download className="w-4 h-4" />
-              Download cropped photo
+              {t("downloadCroppedPhoto")}
             </Button>
           </div>
         </div>
@@ -185,10 +185,10 @@ export function PdfCompressor({
       </div>
 
       <Button size="lg" className="mt-5 w-full sm:w-auto" onClick={run} disabled={!file || busy}>
-        {busy ? "Compressing PDF..." : `${t("compressPdfBtn")} ${target} KB`}
+        {busy ? t("compressingPdf") : `${t("compressPdfBtn")} ${target} KB`}
       </Button>
 
-      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="mt-3 rounded-lg bg-red-50 p-3 text-sm text-red-800">{te(error)}</p>}
       {note && <p className="mt-3 rounded-lg bg-pak-light p-3 text-sm text-slate-800">{note}</p>}
       {blob && (
         <Button className="mt-3 inline-flex items-center gap-2" onClick={() => downloadBlob(blob, `compressed-${target}kb.pdf`)}>
@@ -197,7 +197,7 @@ export function PdfCompressor({
         </Button>
       )}
 
-      <p className="mt-4 text-xs text-slate-500">PDF text cannot always shrink to a small target. The tool tells you plainly when that happens.</p>
+      <p className="mt-4 text-xs text-slate-500">{t("pdfNoteSmall")}</p>
     </section>
   );
 }

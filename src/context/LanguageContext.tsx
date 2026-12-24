@@ -1,5 +1,6 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useCallback, useContext, useState, useEffect } from "react";
+import { extraTranslations } from "./translations-extra";
 
 export type Language = "en" | "ur" | "roman" | "sd" | "pa";
 
@@ -19,7 +20,8 @@ export const LANGUAGES: LanguageOption[] = [
 interface LanguageContextType {
   lang: Language;
   setLang: (l: Language) => void;
-  t: (key: string) => string;
+  t: (key: string, vars?: Record<string, string | number>) => string;
+  te: (message: string) => string;
 }
 
 const translations: Record<Language, Record<string, string>> = {
@@ -190,10 +192,29 @@ const translations: Record<Language, Record<string, string>> = {
   }
 };
 
+for (const code of Object.keys(extraTranslations) as Language[]) {
+  Object.assign(translations[code], extraTranslations[code]);
+}
+
+// Error messages thrown by the lib helpers, mapped to translation keys so
+// they follow the chosen language when shown to the user.
+const ERROR_KEYS: Record<string, string> = {
+  "This file type is not allowed.": "errFileType",
+  "Image is over 25 MB. Use a smaller file.": "errImageOver25",
+  "File is empty.": "errFileEmpty",
+  "Upload a JPG, PNG, WebP or GIF photo.": "errUploadPhoto",
+  "Upload a PDF file.": "errUploadPdf",
+  "PDF is over 50 MB. Use a smaller file.": "errPdfOver50",
+  "This file is not a valid PDF.": "errInvalidPdf",
+  "Canvas is not available.": "errCanvas",
+  "Canvas is not available in this browser.": "errCanvasBrowser"
+};
+
 const LanguageContext = createContext<LanguageContextType>({
   lang: "en",
   setLang: () => {},
-  t: (key: string) => key
+  t: (key: string) => key,
+  te: (message: string) => message
 });
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
@@ -206,6 +227,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.lang = lang === "roman" ? "ur-Latn" : lang;
+    document.documentElement.dir = lang === "ur" || lang === "sd" || lang === "pa" ? "rtl" : "ltr";
+  }, [lang]);
+
   const setLang = (l: Language) => {
     setLangState(l);
     try {
@@ -213,12 +239,23 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     } catch {}
   };
 
-  const t = (key: string): string => {
-    return translations[lang]?.[key] || translations.en[key] || key;
-  };
+  const t = useCallback((key: string, vars?: Record<string, string | number>): string => {
+    let text = translations[lang]?.[key] || translations.en[key] || key;
+    if (vars) {
+      for (const [name, value] of Object.entries(vars)) {
+        text = text.split(`{${name}}`).join(String(value));
+      }
+    }
+    return text;
+  }, [lang]);
+
+  const te = useCallback((message: string): string => {
+    const key = ERROR_KEYS[message];
+    return key ? t(key) : message;
+  }, [t]);
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, setLang, t, te }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main className="flex-1 w-full">{children}</main>
           <Footer />
         </LanguageProvider>
+        <script defer src="https://analytics.ahsanali.cc/script.js" data-website-id="e00a41c5-1bd2-4c00-8dc4-3a3786d67884"></script>
       </body>
     </html>
   );

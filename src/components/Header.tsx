@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Globe } from "lucide-react";
 import { useLanguage, LANGUAGES } from "@/context/LanguageContext";
+import { Logo } from "@/components/Logo";
 
 export function Header() {
   const { lang, setLang, t } = useLanguage();
@@ -10,10 +11,8 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur shadow-xs">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-3 py-3.5 sm:px-4 sm:py-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 font-display text-lg sm:text-xl font-bold text-pak shrink-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-pak text-xs font-extrabold text-white shadow-xs">
-            PK
-          </span>
+        <Link href="/" className="flex items-center gap-1.5 font-display text-lg sm:text-xl font-bold text-pak shrink-0">
+          <Logo className="h-9 w-9 shrink-0" />
           <span className="tracking-tight">PakCompress</span>
         </Link>
 

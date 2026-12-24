@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pakcompress.vercel.app";
+const base = process.env.NEXT_PUBLIC_SITE_URL || "https://pakcompress.ahsanali.cc";
 export default function robots(): MetadataRoute.Robots {
   return { rules: [{ userAgent: "*", allow: "/", disallow: ["/api/"] }], sitemap: `${base}/sitemap.xml` };
 }

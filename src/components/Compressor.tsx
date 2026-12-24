@@ -290,7 +290,7 @@ export function Compressor({
 
       {/* Free batch compress: up to 10 photos, same target and format as above */}
       <div className="mt-8 border-t border-slate-200 pt-6">
-        <h3 className="font-display text-lg font-bold text-ink">Batch compress — free, up to 10 photos</h3>
+        <h3 className="font-display text-lg font-bold text-ink">Batch compress, free, up to 10 photos</h3>
         <p className="mt-1 text-sm text-slate-600">Pick up to 10 photos. Each one is compressed to the same {target} KB target and format above, right in your browser. Nothing is uploaded.</p>
         <label className="mt-4 block">
           <span className="sr-only">Choose up to 10 photos</span>
@@ -305,7 +305,7 @@ export function Compressor({
         {batchFiles.length > 0 && (
           <ul className="mt-3 space-y-1 text-sm text-slate-700">
             {batchFiles.map((f, i) => (
-              <li key={`${f.name}-${i}`} className="truncate">{f.name} — {formatKB(f.size)}</li>
+              <li key={`${f.name}-${i}`} className="truncate">{f.name}, {formatKB(f.size)}</li>
             ))}
           </ul>
         )}

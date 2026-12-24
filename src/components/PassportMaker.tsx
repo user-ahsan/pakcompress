@@ -186,7 +186,7 @@ export function PassportMaker({ isTabContent = false }: { isTabContent?: boolean
           {busy ? "Processing photo..." : t("makePassportBtn")}
         </Button>
         <Button variant="outline" size="lg" onClick={sheet} disabled={!file || busy} className="w-full sm:w-auto inline-flex items-center cursor-pointer">
-          Download A4 sheet (8 photos) — Free
+          Download A4 sheet (8 photos), free
         </Button>
       </div>
 

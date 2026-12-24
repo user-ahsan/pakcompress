@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ToolTabs } from "@/components/ToolTabs";
+import { TurnstileGate } from "@/components/TurnstileGate";
 import { PORTAL_PRESETS } from "@/data/presets";
 import { GUIDES } from "@/data/guides";
 
@@ -43,7 +44,7 @@ export default function Home() {
             <span className="rounded-full bg-white px-3 py-1 border">English, Urdu, Sindhi, Punjabi</span>
           </div>
           <div id="compress" className="mt-8 mx-auto max-w-3xl">
-            <ToolTabs defaultMode="photo" />
+            <TurnstileGate><ToolTabs defaultMode="photo" /></TurnstileGate>
           </div>
         </div>
       </section>
